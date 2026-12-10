@@ -1,0 +1,2233 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Legenda Malin Kundang — Cerita Rakyat Sumatra Barat</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Playfair Display + Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    /* Konfigurasi Palet Warna & Tipografi */
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            espresso: {
+              DEFAULT: '#241B18',
+              deep: '#191210',
+              card: '#2F2420',
+            },
+            alabaster: {
+              DEFAULT: '#F2EDE6',
+              card: '#FFFFFF',
+              line: '#C4B9AC',
+            },
+            ochre: {
+              DEFAULT: '#F4C430',
+              hover: '#E0B01E',
+            },
+            terracotta: {
+              DEFAULT: '#D4471E',
+              dark: '#B33612',
+            },
+            taupe: {
+              DEFAULT: '#5E4E46',
+            },
+          },
+          fontFamily: {
+            display: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* =========================================================================
+       PENGATURAN DASAR KETERBACAAN & KONTRAS TINGGI
+       ========================================================================= */
+    body {
+      background-color: #F2EDE6;
+      color: #1E1614;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* Tekstur halus latar cokelat gelap */
+    .espresso-surface {
+      background-color: #241B18;
+      background-image:
+        radial-gradient(circle at 18% 28%, rgba(244, 196, 48, 0.06) 0%, transparent 45%),
+        radial-gradient(circle at 82% 72%, rgba(212, 71, 30, 0.07) 0%, transparent 45%);
+    }
+
+    /* Ornamen Geometris Hero (Tanda Plus + dan Segitiga Terbalik ▼) */
+    .hero-plus-shape {
+      clip-path: polygon(
+        34% 0%, 66% 0%, 66% 34%, 100% 34%,
+        100% 66%, 66% 66%, 66% 100%, 34% 100%,
+        34% 66%, 0% 66%, 0% 34%, 34% 34%
+      );
+      background: linear-gradient(145deg, #DCD6CE 0%, #867C73 60%, #4A403A 100%);
+    }
+
+    .hero-triangle-shape {
+      clip-path: polygon(0% 0%, 100% 0%, 50% 100%);
+      background: linear-gradient(180deg, #E5DFD7 0%, #8E837A 55%, #463C36 100%);
+    }
+
+    /* Lengkungan kuning pada carousel lokasi cerita */
+    .arch-yellow-frame {
+      border-radius: 999px 999px 0 0;
+    }
+
+    /* Penghapus latar putih visual untuk gambar patung di atas latar terang/kuning */
+    .cutout-on-light {
+      mix-blend-mode: multiply;
+    }
+    .cutout-alpha-ready {
+      mix-blend-mode: normal !important;
+      filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.28));
+    }
+
+    /* Pita Teks Berjalan (Marquee) — Loop Tak Terbatas & Tengah Vertikal */
+    @keyframes marqueeRun {
+      0% {
+        transform: translate3d(0, 0, 0);
+      }
+      100% {
+        transform: translate3d(-50%, 0, 0);
+      }
+    }
+    .marquee-track {
+      display: flex;
+      align-items: center;
+      height: 100%;
+      width: max-content;
+      will-change: transform;
+      animation: marqueeRun 38s linear infinite;
+    }
+    .marquee-group {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+      gap: 2.5rem;
+      padding-right: 2.5rem;
+      height: 100%;
+    }
+    .marquee-container:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    /* =========================================================================
+       KARTU FLIP 3D (TOKOH & ARTEFAK CERITA)
+       ========================================================================= */
+    .flip-scene {
+      perspective: 1300px;
+    }
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card-wrap.is-flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+    }
+    .flip-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Kotak miring di belakang bingkai saat hover */
+    .tilt-backdrop {
+      transition: transform 0.38s ease, opacity 0.32s ease;
+      opacity: 0;
+      transform: rotate(0deg) scale(0.94);
+    }
+    .flip-scene:hover .flip-card-wrap:not(.is-flipped) .tilt-backdrop {
+      opacity: 1;
+      transform: rotate(-6deg) scale(1.02);
+    }
+    .flip-scene:hover .flip-card-wrap:not(.is-flipped) .frame-lift {
+      transform: translateY(-5px) rotate(1.5deg);
+    }
+    .frame-lift {
+      transition: transform 0.38s ease;
+    }
+
+    /* =========================================================================
+       ANIMASI HALUS & TRANSISI KERTAS (3D PAGE FLIP) PADA CERITA LENGKAP
+       ========================================================================= */
+    .story-book-stage {
+      perspective: 1800px;
+      position: relative;
+    }
+
+    .paper-sheet-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 30;
+      pointer-events: none;
+      border-radius: 0.75rem;
+      background: linear-gradient(
+        90deg,
+        #EAE2D6 0%,
+        #FFFFFF 38%,
+        #F7F3EC 78%,
+        #DDD3C5 100%
+      );
+      box-shadow:
+        -12px 0 28px rgba(36, 27, 24, 0.22),
+        inset 0 0 0 1px #C4B9AC;
+      opacity: 0;
+      backface-visibility: hidden;
+    }
+
+    @keyframes paperFlipForward {
+      0% {
+        opacity: 0.96;
+        transform-origin: left center;
+        transform: rotateY(0deg) skewY(0deg);
+        box-shadow: -6px 10px 24px rgba(36, 27, 24, 0.18);
+      }
+      45% {
+        opacity: 0.98;
+        transform-origin: left center;
+        transform: rotateY(-88deg) skewY(-2deg);
+        box-shadow: -24px 18px 42px rgba(36, 27, 24, 0.34);
+      }
+      100% {
+        opacity: 0;
+        transform-origin: left center;
+        transform: rotateY(-175deg) skewY(0deg);
+        box-shadow: 0 0 0 rgba(36, 27, 24, 0);
+      }
+    }
+
+    @keyframes paperFlipBackward {
+      0% {
+        opacity: 0.96;
+        transform-origin: left center;
+        transform: rotateY(-175deg) skewY(0deg);
+      }
+      55% {
+        opacity: 0.98;
+        transform-origin: left center;
+        transform: rotateY(-88deg) skewY(2deg);
+        box-shadow: -24px 18px 42px rgba(36, 27, 24, 0.34);
+      }
+      100% {
+        opacity: 0;
+        transform-origin: left center;
+        transform: rotateY(0deg) skewY(0deg);
+      }
+    }
+
+    .paper-flip-next {
+      animation: paperFlipForward 0.68s cubic-bezier(0.25, 0.85, 0.35, 1) forwards;
+    }
+
+    .paper-flip-prev {
+      animation: paperFlipBackward 0.68s cubic-bezier(0.25, 0.85, 0.35, 1) forwards;
+    }
+
+    /* Animasi Transisi Halus Konten Babak */
+    @keyframes revealContentSmooth {
+      0% {
+        opacity: 0;
+        transform: translateY(12px) scale(0.99);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .animate-reveal {
+      animation: revealContentSmooth 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-ochre selection:text-espresso">
+
+  <!-- =========================================================================
+       NAVIGASI UTAMA (Sticky Header - Kontras Tinggi)
+       ========================================================================= -->
+  <header class="sticky top-0 z-50 bg-espresso text-white border-b border-white/15 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logo Utama -->
+        <a href="#beranda" onclick="jumpToSection(event, 'beranda')" class="flex items-center gap-3 focus:outline-none">
+          <img
+            data-filename="logo-malin-kundang.jpeg"
+            src="assets/logo-malin-kundang.jpeg"
+            alt="Logo Malin Kundang"
+            class="asset-auto-path logo-on-dark h-12 w-auto object-contain rounded"
+          />
+          <div class="logo-text-fallback hidden items-center gap-2.5">
+            <span class="font-display font-bold text-xl text-white">Malin Kundang</span>
+          </div>
+        </a>
+
+        <!-- Menu Navigasi Utama -->
+        <nav aria-label="Navigasi Utama" class="hidden lg:flex items-center gap-7">
+          <a href="#beranda" data-nav="beranda" onclick="jumpToSection(event, 'beranda')" class="nav-link text-sm font-semibold text-ochre transition-colors">
+            Beranda
+          </a>
+          <a href="#cerita-lengkap" data-nav="cerita-lengkap" onclick="jumpToSection(event, 'cerita-lengkap')" class="nav-link text-sm font-semibold text-white hover:text-ochre transition-colors">
+            Cerita Lengkap
+          </a>
+          <a href="#tokoh-artefak" data-nav="tokoh-artefak" onclick="jumpToSection(event, 'tokoh-artefak')" class="nav-link text-sm font-semibold text-white hover:text-ochre transition-colors">
+            Tokoh Utama
+          </a>
+          <a href="#pesan-moral" data-nav="pesan-moral" onclick="jumpToSection(event, 'pesan-moral')" class="nav-link text-sm font-semibold text-white hover:text-ochre transition-colors">
+            Pesan Moral
+          </a>
+          <a href="#sumber-cerita" data-nav="sumber-cerita" onclick="jumpToSection(event, 'sumber-cerita')" class="nav-link text-sm font-semibold text-white hover:text-ochre transition-colors">
+            Peristiwa &amp; Sumber
+          </a>
+        </nav>
+
+        <!-- Tombol Musik Latar & Navigasi Cepat -->
+        <div class="flex items-center gap-2.5">
+          <button
+            type="button"
+            id="bgmToggleBtn"
+            onclick="toggleBacksound()"
+            aria-label="Putar atau Hentikan Musik Latar"
+            class="inline-flex items-center gap-2 px-3.5 py-2.5 border border-ochre text-ochre hover:bg-ochre hover:text-[#1E1614] text-xs sm:text-sm font-semibold rounded-lg transition-colors"
+          >
+            <span id="bgmIcon" aria-hidden="true">🔊</span>
+            <span id="bgmLabel" class="hidden sm:inline">Putar Musik</span>
+          </button>
+
+          <a
+            href="#mau-ke-mana"
+            onclick="jumpToSection(event, 'mau-ke-mana')"
+            class="px-5 py-2.5 bg-ochre hover:bg-ochre-hover text-[#1E1614] text-sm font-bold rounded-lg transition-colors shadow"
+          >
+            Pilih Bagian
+          </a>
+
+          <!-- Tombol Hamburger Mobile -->
+          <button
+            type="button"
+            aria-label="Buka Menu Navigasi"
+            onclick="toggleMobileMenu()"
+            class="lg:hidden p-2.5 border border-white/30 text-white hover:border-ochre rounded-lg"
+          >
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Menu Mobile Dropdown -->
+      <div id="mobileMenu" class="hidden lg:hidden pb-5 pt-3 border-t border-white/15">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm font-semibold">
+          <a href="#beranda" onclick="jumpToSection(event, 'beranda'); toggleMobileMenu()" class="p-3 rounded-lg bg-espresso-card text-white hover:bg-ochre hover:text-[#1E1614]">01. Beranda</a>
+          <a href="#cerita-lengkap" onclick="jumpToSection(event, 'cerita-lengkap'); toggleMobileMenu()" class="p-3 rounded-lg bg-espresso-card text-white hover:bg-ochre hover:text-[#1E1614]">02. Cerita Lengkap</a>
+          <a href="#tokoh-artefak" onclick="jumpToSection(event, 'tokoh-artefak'); toggleMobileMenu()" class="p-3 rounded-lg bg-espresso-card text-white hover:bg-ochre hover:text-[#1E1614]">03. Tokoh Utama</a>
+          <a href="#pesan-moral" onclick="jumpToSection(event, 'pesan-moral'); toggleMobileMenu()" class="p-3 rounded-lg bg-espresso-card text-white hover:bg-ochre hover:text-[#1E1614]">04. Pesan Moral</a>
+          <a href="#sumber-cerita" onclick="jumpToSection(event, 'sumber-cerita'); toggleMobileMenu()" class="p-3 rounded-lg bg-espresso-card text-white hover:bg-ochre hover:text-[#1E1614] sm:col-span-2">05. Peristiwa &amp; Sumber</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================================
+         BAGIAN 01 — BERANDA / HERO SECTION & NAVIGASI "MAU KE MANA?"
+         ========================================================================= -->
+    <section id="beranda" class="scroll-mt-20 espresso-surface text-white pt-10 pb-16 sm:pt-14 sm:pb-20 border-b border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+        <!-- Baris Utama Hero: Kiri Kolase Geometris | Kanan Judul & Tombol -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Kolom Kiri (5 Kolom): Kolase Patung & Ornamen Geometris -->
+          <div class="lg:col-span-5 relative mx-auto w-full max-w-[420px] h-[380px] sm:h-[420px]">
+            <!-- Kotak Kuning Kiri Atas + Patung Dada Malin Muda -->
+            <div class="absolute top-6 left-2 w-[48%] h-[46%] bg-ochre rounded-md shadow-xl"></div>
+            <img
+              data-filename="patung-dada-malin-muda.png"
+              data-cutout="true"
+              fetchpriority="high"
+              decoding="async"
+              src="assets/patung-dada-malin-muda.png"
+              alt="Patung Dada Malin Kundang Muda"
+              class="asset-auto-path absolute top-0 left-0 w-[56%] h-[62%] object-contain z-10 pointer-events-none"
+            />
+
+            <!-- Bentuk Plus (+) Abu-abu Kanan Atas -->
+            <div class="hero-plus-shape absolute top-4 right-10 w-24 h-24 sm:w-28 sm:h-28 shadow-lg pointer-events-none"></div>
+
+            <!-- Bentuk Segitiga Terbalik (▼) Kiri Bawah -->
+            <div class="hero-triangle-shape absolute bottom-6 left-10 w-28 h-24 sm:w-32 sm:h-28 shadow-lg pointer-events-none"></div>
+
+            <!-- Kotak Terakota Kanan Bawah + Patung Ibu Mande & Malin Kecil -->
+            <div class="absolute bottom-2 right-6 w-[44%] h-[44%] bg-terracotta rounded-md shadow-xl"></div>
+            <img
+              data-filename="patung-ibu-dan-malin-kecil.png"
+              data-cutout="true"
+              fetchpriority="high"
+              decoding="async"
+              src="assets/patung-ibu-dan-malin-kecil.png"
+              alt="Patung Ibu Mande Rubayah dan Malin Kecil"
+              class="asset-auto-path absolute bottom-0 right-2 w-[54%] h-[58%] object-contain z-10 pointer-events-none"
+            />
+          </div>
+
+          <!-- Kolom Kanan (7 Kolom): Judul Utama, Ringkasan & Tombol Aksi -->
+          <div class="lg:col-span-7 space-y-6">
+            <span class="inline-block text-xs sm:text-sm font-bold uppercase tracking-[0.18em] text-ochre">
+              Cerita Rakyat Sumatra Barat
+            </span>
+
+            <h1 class="font-display text-4xl sm:text-6xl lg:text-[4.25rem] font-bold text-white leading-[1.08] tracking-tight">
+              Legenda Malin Kundang
+            </h1>
+
+            <p class="text-base sm:text-lg text-[#F2EDE6] leading-relaxed max-w-xl">
+              Cerita rakyat populer asal Desa Air Manis, Padang, Sumatra Barat tentang seorang anak yang durhaka kepada ibunya sehingga dikutuk menjadi batu.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <button
+                type="button"
+                onclick="jumpToSection(event, 'cerita-lengkap')"
+                class="px-6 py-4 bg-ochre hover:bg-ochre-hover text-[#1E1614] text-sm font-bold uppercase tracking-wider rounded-lg shadow-lg transition-all active:scale-95"
+              >
+                Baca Cerita Lengkap ↓
+              </button>
+              <button
+                type="button"
+                onclick="jumpToSection(event, 'tokoh-artefak')"
+                class="px-6 py-4 border-2 border-white/40 hover:border-ochre hover:text-ochre text-white text-sm font-bold uppercase tracking-wider rounded-lg transition-all active:scale-95"
+              >
+                Lihat Tokoh Cerita
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigasi Beranda: "Mau ke Mana? Pilih Bagian Cerita" -->
+        <div id="mau-ke-mana" class="scroll-mt-24 mt-14 pt-10 border-t border-white/15">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-6">
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">
+              Mau ke Mana? Pilih Bagian Cerita
+            </h2>
+            <p class="text-sm text-[#EAE3DA]">
+              Klik salah satu kartu pilihan di bawah ini untuk langsung menuju bagian tersebut.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <button
+              type="button"
+              onclick="jumpToSection(event, 'cerita-lengkap')"
+              class="group text-left p-5 rounded-xl bg-espresso-card border border-white/15 hover:border-ochre hover:bg-ochre hover:text-[#1E1614] transition-all duration-300 flex flex-col justify-between min-h-[152px]"
+            >
+              <span class="text-xs font-bold uppercase tracking-wider text-ochre group-hover:text-[#1E1614]">
+                01 • 5 Bagian Cerita
+              </span>
+              <div class="mt-3">
+                <h3 class="font-display text-xl font-bold">Cerita Lengkap</h3>
+                <p class="text-sm text-[#EAE3DA] group-hover:text-[#1E1614] mt-1.5 leading-relaxed">
+                  Baca kisah Malin Kundang dari masa kecil hingga dikutuk menjadi batu.
+                </p>
+              </div>
+            </button>
+
+            <button
+              type="button"
+              onclick="jumpToSection(event, 'tokoh-artefak')"
+              class="group text-left p-5 rounded-xl bg-espresso-card border border-white/15 hover:border-ochre hover:bg-ochre hover:text-[#1E1614] transition-all duration-300 flex flex-col justify-between min-h-[152px]"
+            >
+              <span class="text-xs font-bold uppercase tracking-wider text-ochre group-hover:text-[#1E1614]">
+                02 • Kartu Flip 3D
+              </span>
+              <div class="mt-3">
+                <h3 class="font-display text-xl font-bold">Tokoh &amp; Artefak</h3>
+                <p class="text-sm text-[#EAE3DA] group-hover:text-[#1E1614] mt-1.5 leading-relaxed">
+                  Balik kartu 3D untuk mengenal watak tokoh dan benda dalam cerita.
+                </p>
+              </div>
+            </button>
+
+            <button
+              type="button"
+              onclick="jumpToSection(event, 'pesan-moral')"
+              class="group text-left p-5 rounded-xl bg-espresso-card border border-white/15 hover:border-ochre hover:bg-ochre hover:text-[#1E1614] transition-all duration-300 flex flex-col justify-between min-h-[152px]"
+            >
+              <span class="text-xs font-bold uppercase tracking-wider text-ochre group-hover:text-[#1E1614]">
+                03 • Hikmah Cerita
+              </span>
+              <div class="mt-3">
+                <h3 class="font-display text-xl font-bold">Pesan Moral</h3>
+                <p class="text-sm text-[#EAE3DA] group-hover:text-[#1E1614] mt-1.5 leading-relaxed">
+                  Pelajaran berbakti kepada orang tua, rendah hati, dan jujur.
+                </p>
+              </div>
+            </button>
+
+            <button
+              type="button"
+              onclick="jumpToSection(event, 'sumber-cerita')"
+              class="group text-left p-5 rounded-xl bg-espresso-card border border-white/15 hover:border-ochre hover:bg-ochre hover:text-[#1E1614] transition-all duration-300 flex flex-col justify-between min-h-[152px]"
+            >
+              <span class="text-xs font-bold uppercase tracking-wider text-ochre group-hover:text-[#1E1614]">
+                04 • Ringkasan &amp; Referensi
+              </span>
+              <div class="mt-3">
+                <h3 class="font-display text-xl font-bold">Peristiwa &amp; Sumber</h3>
+                <p class="text-sm text-[#EAE3DA] group-hover:text-[#1E1614] mt-1.5 leading-relaxed">
+                  Tiga peristiwa penting dalam cerita dan sumber referensi resmi.
+                </p>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         PITA TEKS BERJALAN ATAS (Taupe #5E4E46 — Tengah Vertikal & Tak Pernah Habis)
+         ========================================================================= -->
+    <div class="marquee-container relative bg-taupe text-white h-16 sm:h-20 border-y border-espresso/40 overflow-visible z-20">
+      <div class="overflow-x-clip overflow-y-visible h-full flex items-center">
+        <div class="marquee-track">
+          <!-- Grup 1 -->
+          <div class="marquee-group">
+            <div class="relative h-20 sm:h-24 w-16 sm:w-20 -mt-3 shrink-0 flex items-center justify-center">
+              <img data-filename="patung-malin-kundang-berdiri.png" data-cutout="true" src="assets/patung-malin-kundang-berdiri.png" alt="Patung Malin Kundang" class="asset-auto-path w-full h-full object-contain" />
+            </div>
+            <span class="font-display text-2xl sm:text-4xl font-bold leading-none whitespace-nowrap">Legenda Malin Kundang</span>
+
+            <div class="relative h-20 sm:h-24 w-16 sm:w-20 -mt-3 shrink-0 flex items-center justify-center">
+              <img data-filename="ornamen-emas-minangkabau.png" data-cutout="true" src="assets/ornamen-emas-minangkabau.png" alt="Ornamen Minangkabau" class="asset-auto-path w-full h-full object-contain" />
+            </div>
+            <span class="font-display text-2xl sm:text-4xl font-bold leading-none whitespace-nowrap">Desa Air Manis, Padang</span>
+
+            <div class="relative h-20 sm:h-24 w-16 sm:w-20 -mt-3 shrink-0 flex items-center justify-center">
+              <img data-filename="patung-malin-kundang-berdiri.png" data-cutout="true" src="assets/patung-malin-kundang-berdiri.png" alt="Patung Malin Kundang" class="asset-auto-path w-full h-full object-contain" />
+            </div>
+            <span class="font-display text-2xl sm:text-4xl font-bold leading-none whitespace-nowrap">Cerita Rakyat Sumatra Barat</span>
+
+            <div class="relative h-20 sm:h-24 w-16 sm:w-20 -mt-3 shrink-0 flex items-center justify-center">
+              <img data-filename="ornamen-emas-minangkabau.png" data-cutout="true" src="assets/ornamen-emas-minangkabau.png" alt="Ornamen Minangkabau" class="asset-auto-path w-full h-full object-contain" />
+            </div>
+            <span class="font-display text-2xl sm:text-4xl font-bold leading-none whitespace-nowrap">Pantai Air Manis</span>
+          </div>
+
+          <!-- Grup 2 (Duplikat identik agar loop mulus 100% di semua lebar layar) -->
+          <div class="marquee-group" aria-hidden="true">
+            <div class="relative h-20 sm:h-24 w-16 sm:w-20 -mt-3 shrink-0 flex items-center justify-center">
+              <img data-filename="patung-malin-kundang-berdiri.png" data-cutout="true" src="assets/patung-malin-kundang-berdiri.png" alt="" class="asset-auto-path w-full h-full object-contain" />
+            </div>
+            <span class="font-display text-2xl sm:text-4xl font-bold leading-none whitespace-nowrap">Legenda Malin Kundang</span>
+
+            <div class="relative h-20 sm:h-24 w-16 sm:w-20 -mt-3 shrink-0 flex items-center justify-center">
+              <img data-filename="ornamen-emas-minangkabau.png" data-cutout="true" src="assets/ornamen-emas-minangkabau.png" alt="" class="asset-auto-path w-full h-full object-contain" />
+            </div>
+            <span class="font-display text-2xl sm:text-4xl font-bold leading-none whitespace-nowrap">Desa Air Manis, Padang</span>
+
+            <div class="relative h-20 sm:h-24 w-16 sm:w-20 -mt-3 shrink-0 flex items-center justify-center">
+              <img data-filename="patung-malin-kundang-berdiri.png" data-cutout="true" src="assets/patung-malin-kundang-berdiri.png" alt="" class="asset-auto-path w-full h-full object-contain" />
+            </div>
+            <span class="font-display text-2xl sm:text-4xl font-bold leading-none whitespace-nowrap">Cerita Rakyat Sumatra Barat</span>
+
+            <div class="relative h-20 sm:h-24 w-16 sm:w-20 -mt-3 shrink-0 flex items-center justify-center">
+              <img data-filename="ornamen-emas-minangkabau.png" data-cutout="true" src="assets/ornamen-emas-minangkabau.png" alt="" class="asset-auto-path w-full h-full object-contain" />
+            </div>
+            <span class="font-display text-2xl sm:text-4xl font-bold leading-none whitespace-nowrap">Pantai Air Manis</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================================
+         BAGIAN 02 — LATAR CERITA, ARTEFAK & CERITA LENGKAP (Latar Krem #F2EDE6)
+         Teks cerita diambil word-for-word dari Indonesia Kaya
+         ========================================================================= -->
+    <section id="cerita-lengkap" class="scroll-mt-20 bg-alabaster py-16 sm:py-24 border-b border-alabaster-line">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+
+        <!-- Baris Atas Asimetris: Kiri Artefak Keris | Tengah Lokasi Pantai Air Manis | Kanan Pahatan Kapal -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-20">
+          <!-- Kiri (4 Kolom) -->
+          <div class="lg:col-span-4 space-y-6">
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#1E1614] leading-tight">
+              Latar Lokasi &amp; Artefak Cerita
+            </h2>
+            <p class="text-base text-[#2E2420] leading-relaxed">
+              Cerita rakyat Malin Kundang berasal dari Provinsi Sumatra Barat, tepatnya di Desa Air Manis, Kota Padang.
+            </p>
+
+            <!-- Kartu Artefak Keris Pusaka -->
+            <div class="relative bg-white border border-alabaster-line p-5 pr-28 rounded-xl shadow-sm min-h-[136px] flex flex-col justify-center">
+              <h3 class="font-display font-bold text-lg text-[#1E1614]">Keris Pusaka Minang</h3>
+              <p class="text-sm text-[#2E2420] mt-1 leading-relaxed">
+                Simbol kehormatan perantau Minangkabau saat berlayar ke negeri seberang.
+              </p>
+              <img
+                data-filename="keris-pusaka-minang.png"
+                data-cutout="true"
+                src="assets/keris-pusaka-minang.png"
+                alt="Keris Pusaka Minangkabau"
+                class="asset-auto-path cutout-on-light absolute right-2 top-1/2 -translate-y-1/2 w-24 h-32 object-contain pointer-events-none"
+              />
+            </div>
+          </div>
+
+          <!-- Tengah (5 Kolom): Carousel Lokasi & Bagian Cerita dengan Bingkai Arch Kuning -->
+          <div class="lg:col-span-5">
+            <div class="flex items-center justify-between gap-3">
+              <button
+                type="button"
+                data-page-flip="prev"
+                aria-label="Bagian Sebelumnya"
+                onclick="stepChapter(-1)"
+                class="w-11 h-11 shrink-0 rounded-full border-2 border-[#1E1614] bg-white hover:bg-espresso hover:text-white flex items-center justify-center text-lg font-bold transition-all duration-300 hover:scale-105 active:scale-95"
+              >
+                ‹
+              </button>
+
+              <div id="chapterCarouselBox" class="flex-1 animate-reveal">
+                <div class="relative mx-auto w-full max-w-[340px] pt-5 px-4 pb-0 bg-ochre arch-yellow-frame shadow-md overflow-hidden">
+                  <div class="aspect-[16/10] w-full overflow-hidden rounded-t-lg bg-espresso">
+                    <img
+                      id="carouselLocationImg"
+                      data-filename="pantai-air-manis-padang.jpeg"
+                      src="assets/pantai-air-manis-padang.jpeg"
+                      alt="Pantai Air Manis, Padang"
+                      class="asset-auto-path w-full h-full object-cover transition-transform duration-500 ease-out"
+                    />
+                  </div>
+                </div>
+
+                <div class="mt-4 max-w-[340px] mx-auto text-left px-1">
+                  <span id="carouselStageTag" class="text-xs font-bold uppercase tracking-wider text-terracotta-dark block">
+                    Bagian 1 dari 5 • Sumatra Barat
+                  </span>
+                  <h3 id="carouselStageTitle" class="font-display font-bold text-xl text-[#1E1614] mt-1">
+                    Pantai Air Manis, Padang
+                  </h3>
+                  <p id="carouselStageSummary" class="text-sm text-[#2E2420] mt-1.5 leading-relaxed">
+                    Diapit Pulau Pisang Besar dan Pisang Kecil, Pantai Air Manis menjadi lokasi relief batu legenda Malin Kundang.
+                  </p>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                data-page-flip="next"
+                aria-label="Bagian Berikutnya"
+                onclick="stepChapter(1)"
+                class="w-11 h-11 shrink-0 rounded-full border-2 border-[#1E1614] bg-white hover:bg-espresso hover:text-white flex items-center justify-center text-lg font-bold transition-all duration-300 hover:scale-105 active:scale-95"
+              >
+                ›
+              </button>
+            </div>
+          </div>
+
+          <!-- Kanan (3 Kolom): Pahatan Kapal Layar Diterjang Ombak -->
+          <div class="lg:col-span-3 flex flex-col items-center lg:items-end justify-center">
+            <div class="w-72 h-64 sm:w-80 sm:h-68 flex items-center justify-center">
+              <img
+                data-filename="kapal-dagang-badai-laut.png"
+                data-cutout="true"
+                src="assets/kapal-dagang-badai-laut.png"
+                alt="Pahatan Kapal Layar Diterjang Ombak"
+                class="asset-auto-path cutout-on-light w-full h-full object-contain"
+              />
+            </div>
+            <span class="text-xs font-bold uppercase tracking-wider text-[#2E2420] mt-1">
+              Kapal Dagang &amp; Badai Laut
+            </span>
+          </div>
+        </div>
+
+        <!-- ===================================================================
+             NASKAH CERITA LENGKAP (WORD-FOR-WORD DARI INDONESIA KAYA)
+             =================================================================== -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 mb-7 border-b-2 border-alabaster-line">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-terracotta-dark block mb-1">
+              Sumber Naskah: Indonesia Kaya
+            </span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#1E1614]">
+              Cerita Lengkap Legenda Malin Kundang
+            </h2>
+          </div>
+
+          <button
+            type="button"
+            id="readAllToggleBtn"
+            onclick="toggleReadAllMode()"
+            class="self-start md:self-auto px-5 py-3 bg-espresso hover:bg-espresso-card text-white text-sm font-bold rounded-lg transition-colors shadow"
+          >
+            Tampilkan Semua 5 Bagian Sekaligus
+          </button>
+        </div>
+
+        <!-- Pengantar Cerita (Word-for-Word dari Indonesia Kaya) -->
+        <div class="bg-white border border-alabaster-line rounded-xl p-6 sm:p-8 mb-8 shadow-sm">
+          <h3 class="font-display text-xl sm:text-2xl font-bold text-[#1E1614] mb-3">
+            Latar Belakang Cerita
+          </h3>
+          <div class="space-y-4 text-base sm:text-[17px] text-[#1E1614] leading-[1.8]">
+            <p>
+              Cerita rakyat Malin Kundang berasal dari provinsi Sumatra Barat, tepatnya di desa Air Manis. Diapit Pulau Pisang Besar dan Pisang Kecil, kini Pantai Air Manis yang terletak di desa tersebut menjadi salah satu destinasi wisata populer di Padang.
+            </p>
+            <p>
+              Cerita ini berkisah tentang seorang anak yang durhaka kepada ibunya, sehingga dikutuk menjadi batu. Selain itu, kisah legendaris ini turut menginspirasi seniman Dasril Bayras dan Ibenzani Usman untuk membuat relief batu berbentuk pecahan kapal dan sosok manusia yang menggambarkan Malin Kundang di Pantai Air Manis sejak 1980-an.
+            </p>
+          </div>
+        </div>
+
+        <!-- MODE A: TAMPILAN INTERAKTIF PER BAGIAN (5 TAB RAPI 1 BARIS & MUAT 1 LAYAR) -->
+        <div id="interactiveChapterView" class="scroll-mt-24 transition-all duration-500 ease-out">
+          <!-- Tab 5 Sub-judul Asli Indonesia Kaya (Sejajar Rapi 5 Kolom di Desktop) -->
+          <div role="tablist" aria-label="Pilih Bagian Cerita Malin Kundang" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 mb-5 items-stretch">
+            <button type="button" data-page-flip="tab" onclick="selectChapter(0)" data-tab-idx="0" class="story-tab p-3.5 rounded-xl text-left bg-espresso text-white border-2 border-espresso transition-all duration-300 shadow flex flex-col justify-between">
+              <span class="block text-[11px] font-bold uppercase tracking-wider text-ochre">Bagian 01</span>
+              <span class="font-display font-bold text-sm mt-1 block leading-snug">Ibu Mande Rubayah dan Malin Kundang</span>
+            </button>
+            <button type="button" data-page-flip="tab" onclick="selectChapter(1)" data-tab-idx="1" class="story-tab p-3.5 rounded-xl text-left bg-white text-[#1E1614] border-2 border-alabaster-line hover:border-espresso transition-all duration-300 flex flex-col justify-between">
+              <span class="block text-[11px] font-bold uppercase tracking-wider text-terracotta-dark">Bagian 02</span>
+              <span class="font-display font-bold text-sm mt-1 block leading-snug">Malin Kundang Merantau dan Menjadi Sukses</span>
+            </button>
+            <button type="button" data-page-flip="tab" onclick="selectChapter(2)" data-tab-idx="2" class="story-tab p-3.5 rounded-xl text-left bg-white text-[#1E1614] border-2 border-alabaster-line hover:border-espresso transition-all duration-300 flex flex-col justify-between">
+              <span class="block text-[11px] font-bold uppercase tracking-wider text-terracotta-dark">Bagian 03</span>
+              <span class="font-display font-bold text-sm mt-1 block leading-snug">Malin Kundang Pulang ke Kampung Halaman</span>
+            </button>
+            <button type="button" data-page-flip="tab" onclick="selectChapter(3)" data-tab-idx="3" class="story-tab p-3.5 rounded-xl text-left bg-white text-[#1E1614] border-2 border-alabaster-line hover:border-espresso transition-all duration-300 flex flex-col justify-between">
+              <span class="block text-[11px] font-bold uppercase tracking-wider text-terracotta-dark">Bagian 04</span>
+              <span class="font-display font-bold text-sm mt-1 block leading-snug">Malin Kundang Durhaka</span>
+            </button>
+            <button type="button" data-page-flip="tab" onclick="selectChapter(4)" data-tab-idx="4" class="story-tab p-3.5 rounded-xl text-left bg-white text-[#1E1614] border-2 border-alabaster-line hover:border-espresso transition-all duration-300 flex flex-col justify-between sm:col-span-2 lg:col-span-1">
+              <span class="block text-[11px] font-bold uppercase tracking-wider text-terracotta-dark">Bagian 05</span>
+              <span class="font-display font-bold text-sm mt-1 block leading-snug">Malin Kundang Dikutuk Menjadi Batu</span>
+            </button>
+          </div>
+
+          <!-- Grid Pembaca 1-Layar: Kolom Kiri (Visual + Catatan Ringkas) | Kolom Kanan Lebar (Naskah Utuh Tanpa Kepotong) -->
+          <div id="storyThreeCardGrid" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+
+            <!-- Kolom Kiri (4 Kolom): Gabungan Kartu Ilustrasi Terakota + Kartu Catatan Espresso -->
+            <div class="lg:col-span-4 flex flex-col gap-4">
+              <!-- Kartu Ilustrasi Bagian Aktif (Terakota Kontras Tinggi) -->
+              <article id="storyCardLeft" class="bg-terracotta text-white p-5 rounded-xl flex flex-col justify-between shadow-md transition-all duration-500">
+                <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider pb-2.5 border-b border-white/25">
+                  <span>Bagian <span id="cardLeftNum">01</span> / 05</span>
+                  <span>Ilustrasi</span>
+                </div>
+
+                <div class="my-3 aspect-[16/10] w-full overflow-hidden rounded-lg border-2 border-white bg-espresso">
+                  <img
+                    id="cardLeftImg"
+                    data-filename="ilustrasi-malin-kundang-pesisir.png"
+                    src="assets/ilustrasi-malin-kundang-pesisir.png"
+                    alt="Ilustrasi Bagian Cerita Malin Kundang"
+                    class="asset-auto-path w-full h-full object-cover transition-transform duration-500"
+                  />
+                </div>
+
+                <h4 id="cardLeftTitle" class="font-display text-lg font-bold leading-snug">
+                  Ibu Mande Rubayah dan Malin Kundang
+                </h4>
+              </article>
+
+              <!-- Kartu Catatan Peristiwa & Tokoh Terkait (Espresso Gelap Kontras Tinggi) -->
+              <article id="storyCardRight" class="bg-espresso text-white p-5 rounded-xl flex-1 flex flex-col justify-between shadow-md transition-all duration-500">
+                <div>
+                  <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-ochre pb-2.5 border-b border-white/15">
+                    <span>Catatan Peristiwa</span>
+                    <span>Sumatra Barat</span>
+                  </div>
+
+                  <div class="mt-3.5 flex items-start gap-3.5">
+                    <div class="w-20 h-20 shrink-0 overflow-hidden rounded-lg border border-white/25 bg-espresso-card">
+                      <img
+                        id="cardRightImg"
+                        data-filename="ilustrasi-ibu-mande-berdoa.png"
+                        src="assets/ilustrasi-ibu-mande-berdoa.png"
+                        alt="Tokoh dalam Bagian Cerita"
+                        class="asset-auto-path w-full h-full object-cover transition-transform duration-500"
+                      />
+                    </div>
+                    <p id="cardRightNote" class="text-sm text-[#F2EDE6] leading-relaxed">
+                      Ibu Mande Rubayah membesarkan Malin seorang diri di desa nelayan Air Manis.
+                    </p>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onclick="jumpToSection(event, 'tokoh-artefak')"
+                  class="mt-4 w-full py-2.5 px-4 border border-ochre text-ochre hover:bg-ochre hover:text-[#1E1614] text-sm font-bold rounded-lg transition-all duration-300 active:scale-95"
+                >
+                  Kenali Semua Tokoh ↗
+                </button>
+              </article>
+            </div>
+
+            <!-- Kolom Utama (8 Kolom): Lembaran Kertas Putih Lebar agar 1 Bagian Utuh Muat dalam 1 Layar -->
+            <div class="lg:col-span-8 story-book-stage flex">
+              <!-- Lembaran Kertas Animasi saat Next / Previous -->
+              <div id="paperTurnLeaf" class="paper-sheet-overlay" aria-hidden="true"></div>
+
+              <article id="storyCardCenter" class="w-full lg:min-h-[545px] bg-white text-[#1E1614] border-2 border-alabaster-line p-6 sm:p-7 rounded-xl flex flex-col justify-between shadow-md transition-all duration-500">
+                <div id="storyPageContent" class="animate-reveal">
+                  <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3.5 border-b border-alabaster-line">
+                    <span id="cardCenterBadge" class="px-3 py-1 bg-ochre text-[#1E1614] text-xs font-bold uppercase tracking-wider rounded">
+                      Bagian 01
+                    </span>
+                    <span class="text-xs font-semibold text-[#3A2E2A]">
+                      Naskah Asli Indonesia Kaya
+                    </span>
+                  </div>
+
+                  <h3 id="cardCenterHeading" class="font-display text-2xl sm:text-[26px] font-bold text-[#1E1614] mb-3 leading-snug">
+                    Ibu Mande Rubayah dan Malin Kundang
+                  </h3>
+
+                  <div id="cardCenterBody" class="space-y-3 text-[15.5px] sm:text-base text-[#1E1614] leading-[1.68]">
+                    <!-- Diisi otomatis oleh JavaScript dengan teks word-for-word dari Indonesia Kaya -->
+                  </div>
+                </div>
+
+                <div class="mt-5 pt-4 border-t border-alabaster-line flex items-center justify-between">
+                  <button
+                    type="button"
+                    data-page-flip="prev"
+                    onclick="stepChapter(-1)"
+                    class="px-5 py-2.5 border-2 border-[#1E1614] text-[#1E1614] hover:bg-espresso hover:text-white text-sm font-bold rounded-lg transition-all duration-300 active:scale-95"
+                  >
+                    ← Sebelumnya
+                  </button>
+                  <span id="cardCenterCounter" class="text-sm font-bold text-[#1E1614]">
+                    1 / 5
+                  </span>
+                  <button
+                    type="button"
+                    data-page-flip="next"
+                    onclick="stepChapter(1)"
+                    class="px-5 py-2.5 bg-espresso text-white hover:bg-terracotta text-sm font-bold rounded-lg transition-all duration-300 active:scale-95"
+                  >
+                    Selanjutnya →
+                  </button>
+                </div>
+              </article>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- MODE B: TAMPILAN SEMUA 5 BAGIAN SEKALIGUS (Tersembunyi secara default, muncul bila diklik) -->
+        <div id="fullStoryListView" class="hidden space-y-6">
+          <!-- Diisi otomatis oleh JavaScript dengan seluruh 5 bagian word-for-word -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         BAGIAN 03 — TOKOH & ARTEFAK CERITA (KARTU FLIP 3D - Latar Gelap #241B18)
+         ========================================================================= -->
+    <section id="tokoh-artefak" class="scroll-mt-20 espresso-surface text-white py-16 sm:py-24 border-b border-white/15">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-ochre block mb-1">
+              Interaktif • Klik Kartu untuk Membalik
+            </span>
+            <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white">
+              Tokoh &amp; Artefak Cerita
+            </h2>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="inline-flex rounded-xl bg-espresso-card p-1 border border-white/20">
+              <button
+                type="button"
+                id="tabTokohBtn"
+                onclick="switchCollectionTab('tokoh')"
+                class="px-5 py-3 rounded-lg text-sm font-bold bg-ochre text-[#1E1614] transition-colors"
+              >
+                4 Tokoh Utama
+              </button>
+            </div>
+
+            <button
+              type="button"
+              onclick="toggleFlipAllVisible()"
+              class="px-5 py-3.5 border-2 border-white/35 hover:border-ochre hover:text-ochre text-white text-sm font-bold rounded-xl transition-colors"
+            >
+              <span id="flipAllBtnLabel">Balik Semua Kartu ↻</span>
+            </button>
+          </div>
+        </div>
+
+        <p class="text-base text-[#F2EDE6] mb-10 max-w-2xl leading-relaxed">
+          Klik pada setiap bingkai di bawah ini untuk membalik kartu 3D dan membaca peran tokoh atau keterangan benda sejarah dalam cerita Malin Kundang.
+        </p>
+
+        <!-- GRID 1: 4 TOKOH UTAMA (FLIP CARD 3D) -->
+        <div id="gridTokoh" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          <!-- Tokoh 1: Malin Kundang -->
+          <div class="flip-scene h-[440px] cursor-pointer" tabindex="0" role="button" aria-label="Kartu Flip Malin Kundang" onclick="flipCard(this)" onkeydown="handleFlipKey(event, this)">
+            <div class="flip-card-wrap w-full h-full">
+              <div class="flip-inner">
+                <div class="flip-face flex flex-col items-center justify-between">
+                  <div class="relative w-full h-[335px] flex items-center justify-center">
+                    <div class="tilt-backdrop absolute inset-2 bg-taupe/75 rounded-xl"></div>
+                    <div class="frame-lift relative z-10 w-full h-full p-2.5 bg-[#B38637] rounded-xl shadow-2xl border-2 border-[#E6C173]">
+                      <img data-filename="ilustrasi-malin-kundang-pesisir.png" loading="lazy" decoding="async" src="assets/ilustrasi-malin-kundang-pesisir.png" alt="Malin Kundang" class="asset-auto-path w-full h-full object-cover rounded-lg" />
+                    </div>
+                  </div>
+                  <div class="text-center mt-4">
+                    <h3 class="font-display text-xl font-bold text-white">Malin Kundang</h3>
+                    <span class="text-xs font-semibold text-ochre">Klik kartu untuk melihat watak ↻</span>
+                  </div>
+                </div>
+                <div class="flip-face flip-back bg-white text-[#1E1614] border-4 border-ochre rounded-xl p-6 flex flex-col justify-between shadow-2xl">
+                  <div class="space-y-3">
+                    <div class="flex items-center justify-between border-b border-alabaster-line pb-2">
+                      <h4 class="font-display font-bold text-xl">Malin Kundang</h4>
+                      <span class="text-xs font-bold px-2.5 py-1 bg-espresso text-ochre rounded">Tokoh 01</span>
+                    </div>
+                    <p class="text-sm leading-relaxed">
+                      <strong>Watak:</strong> Bermula dari anak yang pintar dan patuh kepada orang tua, namun berubah drastis menjadi sosok yang sombong dan durhaka setelah menjadi kaya raya.
+                    </p>
+                    <p class="text-sm leading-relaxed">
+                      <strong>Peran:</strong> Merantau hingga sukses memiliki 100 pekerja dan kapal dagang sendiri, tetapi mengingkari Ibu Mande karena malu kepada istrinya.
+                    </p>
+                  </div>
+                  <span class="text-xs font-bold uppercase tracking-wider text-terracotta-dark">Klik untuk menutup ↺</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tokoh 2: Ibu Mande Rubayah -->
+          <div class="flip-scene h-[440px] cursor-pointer" tabindex="0" role="button" aria-label="Kartu Flip Ibu Mande Rubayah" onclick="flipCard(this)" onkeydown="handleFlipKey(event, this)">
+            <div class="flip-card-wrap w-full h-full">
+              <div class="flip-inner">
+                <div class="flip-face flex flex-col items-center justify-between">
+                  <div class="relative w-full h-[335px] flex items-center justify-center">
+                    <div class="tilt-backdrop absolute inset-2 bg-taupe/75 rounded-xl"></div>
+                    <div class="frame-lift relative z-10 w-full h-full p-2.5 bg-[#8D694B] rounded-xl shadow-2xl border-2 border-[#C9A382]">
+                      <img data-filename="ilustrasi-ibu-mande-berdoa.png" loading="lazy" decoding="async" src="assets/ilustrasi-ibu-mande-berdoa.png" alt="Ibu Mande Rubayah" class="asset-auto-path w-full h-full object-cover rounded-lg" />
+                    </div>
+                  </div>
+                  <div class="text-center mt-4">
+                    <h3 class="font-display text-xl font-bold text-white">Ibu Mande Rubayah</h3>
+                    <span class="text-xs font-semibold text-ochre">Klik kartu untuk melihat watak ↻</span>
+                  </div>
+                </div>
+                <div class="flip-face flip-back bg-white text-[#1E1614] border-4 border-ochre rounded-xl p-6 flex flex-col justify-between shadow-2xl">
+                  <div class="space-y-3">
+                    <div class="flex items-center justify-between border-b border-alabaster-line pb-2">
+                      <h4 class="font-display font-bold text-xl">Mande Rubayah</h4>
+                      <span class="text-xs font-bold px-2.5 py-1 bg-espresso text-ochre rounded">Tokoh 02</span>
+                    </div>
+                    <p class="text-sm leading-relaxed">
+                      <strong>Watak:</strong> Penyabar, penyayang, dan giat bekerja menafkahi keluarga seorang diri setelah suaminya merantau dan tidak kembali.
+                    </p>
+                    <p class="text-sm leading-relaxed">
+                      <strong>Peran:</strong> Selalu mendoakan keselamatan Malin di perantauan, hingga berdoa kepada Tuhan saat disakiti oleh putranya sendiri.
+                    </p>
+                  </div>
+                  <span class="text-xs font-bold uppercase tracking-wider text-terracotta-dark">Klik untuk menutup ↺</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tokoh 3: Istri Malin Kundang -->
+          <div class="flip-scene h-[440px] cursor-pointer" tabindex="0" role="button" aria-label="Kartu Flip Istri Malin Kundang" onclick="flipCard(this)" onkeydown="handleFlipKey(event, this)">
+            <div class="flip-card-wrap w-full h-full">
+              <div class="flip-inner">
+                <div class="flip-face flex flex-col items-center justify-between">
+                  <div class="relative w-full h-[335px] flex items-center justify-center">
+                    <div class="tilt-backdrop absolute inset-2 bg-taupe/75 rounded-xl"></div>
+                    <div class="frame-lift relative z-10 w-full h-full p-2.5 bg-[#C59843] rounded-xl shadow-2xl border-2 border-[#F2D082]">
+                      <div class="w-full h-full bg-[#FAF6F0] rounded-lg overflow-hidden flex items-center justify-center p-2">
+                        <img data-filename="ilustrasi-istri-malin-kundang.jpeg" loading="lazy" decoding="async" src="assets/ilustrasi-istri-malin-kundang.jpeg" alt="Istri Malin Kundang" class="asset-auto-path w-full h-full object-contain" />
+                      </div>
+                    </div>
+                  </div>
+                  <div class="text-center mt-4">
+                    <h3 class="font-display text-xl font-bold text-white">Istri Malin Kundang</h3>
+                    <span class="text-xs font-semibold text-ochre">Klik kartu untuk melihat watak ↻</span>
+                  </div>
+                </div>
+                <div class="flip-face flip-back bg-white text-[#1E1614] border-4 border-ochre rounded-xl p-6 flex flex-col justify-between shadow-2xl">
+                  <div class="space-y-3">
+                    <div class="flex items-center justify-between border-b border-alabaster-line pb-2">
+                      <h4 class="font-display font-bold text-xl">Istri Malin</h4>
+                      <span class="text-xs font-bold px-2.5 py-1 bg-espresso text-ochre rounded">Tokoh 03</span>
+                    </div>
+                    <p class="text-sm leading-relaxed">
+                      <strong>Watak:</strong> Putri seorang saudagar kaya yang tidak mengetahui masa lalu Malin karena Malin mengaku kedua orang tuanya bangsawan dan sudah meninggal.
+                    </p>
+                    <p class="text-sm leading-relaxed">
+                      <strong>Peran:</strong> Terkejut saat Ibu Mande memeluk Malin di pelabuhan dan menanyakan siapa wanita tua tersebut.
+                    </p>
+                  </div>
+                  <span class="text-xs font-bold uppercase tracking-wider text-terracotta-dark">Klik untuk menutup ↺</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tokoh 4: Warga & Awak Kapal -->
+          <div class="flip-scene h-[440px] cursor-pointer" tabindex="0" role="button" aria-label="Kartu Flip Nakhoda dan Warga" onclick="flipCard(this)" onkeydown="handleFlipKey(event, this)">
+            <div class="flip-card-wrap w-full h-full">
+              <div class="flip-inner">
+                <div class="flip-face flex flex-col items-center justify-between">
+                  <div class="relative w-full h-[335px] flex items-center justify-center">
+                    <div class="tilt-backdrop absolute inset-2 bg-taupe/75 rounded-xl"></div>
+                    <div class="frame-lift relative z-10 w-full h-full p-2.5 bg-[#9C4426] rounded-xl shadow-2xl border-2 border-[#D97856]">
+                      <img data-filename="ilustrasi-nelayan-dan-warga-dermaga.png" loading="lazy" decoding="async" src="assets/ilustrasi-nelayan-dan-warga-dermaga.png" alt="Warga Desa dan Awak Kapal" class="asset-auto-path w-full h-full object-cover rounded-lg" />
+                    </div>
+                  </div>
+                  <div class="text-center mt-4">
+                    <h3 class="font-display text-xl font-bold text-white">Warga &amp; Awak Kapal</h3>
+                    <span class="text-xs font-semibold text-ochre">Klik kartu untuk melihat watak ↻</span>
+                  </div>
+                </div>
+                <div class="flip-face flip-back bg-white text-[#1E1614] border-4 border-ochre rounded-xl p-6 flex flex-col justify-between shadow-2xl">
+                  <div class="space-y-3">
+                    <div class="flex items-center justify-between border-b border-alabaster-line pb-2">
+                      <h4 class="font-display font-bold text-xl">Warga &amp; Pelaut</h4>
+                      <span class="text-xs font-bold px-2.5 py-1 bg-espresso text-ochre rounded">Tokoh 04</span>
+                    </div>
+                    <p class="text-sm leading-relaxed">
+                      <strong>Peran:</strong> Warga desa menyambut kapal besar Malin di pantai, serta menyaksikan peristiwa pengingkaran di dermaga Air Manis.
+                    </p>
+                    <p class="text-sm leading-relaxed">
+                      <strong>Tradisi Tutur:</strong> Masyarakat setempat melestarikan kisah batu berbentuk manusia menunduk di Pantai Air Manis sebagai pelajaran hidup.
+                    </p>
+                  </div>
+                  <span class="text-xs font-bold uppercase tracking-wider text-terracotta-dark">Klik untuk menutup ↺</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- GRID 2: 4 KOLEKSI ARTEFAK BINGKAI ANTIK (FLIP CARD 3D) -->
+        <div id="gridArtefak" class="hidden grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          <!-- Artefak 1 -->
+          <div class="flip-scene h-[440px] cursor-pointer" tabindex="0" role="button" aria-label="Kartu Flip Dirham Emas" onclick="flipCard(this)" onkeydown="handleFlipKey(event, this)">
+            <div class="flip-card-wrap w-full h-full">
+              <div class="flip-inner">
+                <div class="flip-face flex flex-col items-center justify-between">
+                  <div class="relative w-full h-[335px] flex items-center justify-center">
+                    <div class="tilt-backdrop absolute inset-2 bg-taupe/75 rounded-xl"></div>
+                    <div class="frame-lift relative z-10 w-full h-full overflow-hidden rounded-xl shadow-2xl border-2 border-ochre/60">
+                      <img data-filename="artefak-dirham-emas-sumatra.jpeg" loading="lazy" decoding="async" src="assets/artefak-dirham-emas-sumatra.jpeg" alt="Dirham Emas Sumatra" class="asset-auto-path w-full h-full object-cover" />
+                    </div>
+                  </div>
+                  <div class="text-center mt-4">
+                    <h3 class="font-display text-xl font-bold text-white">Dirham Emas</h3>
+                    <span class="text-xs font-semibold text-ochre">Klik untuk keterangan ↻</span>
+                  </div>
+                </div>
+                <div class="flip-face flip-back bg-white text-[#1E1614] border-4 border-ochre rounded-xl p-6 flex flex-col justify-between shadow-2xl">
+                  <div class="space-y-3">
+                    <h4 class="font-display font-bold text-xl border-b border-alabaster-line pb-2">Dirham Emas Sumatra</h4>
+                    <p class="text-sm leading-relaxed">
+                      Mata uang emas perdagangan pesisir Sumatra yang melambangkan kejayaan saudagar niaga di bandar pelabuhan.
+                    </p>
+                  </div>
+                  <span class="text-xs font-bold uppercase tracking-wider text-terracotta-dark">Klik untuk menutup ↺</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Artefak 2 -->
+          <div class="flip-scene h-[440px] cursor-pointer" tabindex="0" role="button" aria-label="Kartu Flip Lukisan Kapal Dagang" onclick="flipCard(this)" onkeydown="handleFlipKey(event, this)">
+            <div class="flip-card-wrap w-full h-full">
+              <div class="flip-inner">
+                <div class="flip-face flex flex-col items-center justify-between">
+                  <div class="relative w-full h-[335px] flex items-center justify-center">
+                    <div class="tilt-backdrop absolute inset-2 bg-taupe/75 rounded-xl"></div>
+                    <div class="frame-lift relative z-10 w-full h-full overflow-hidden rounded-xl shadow-2xl border-2 border-ochre/60">
+                      <img data-filename="lukisan-kapal-dagang-nusantara.jpeg" loading="lazy" decoding="async" src="assets/lukisan-kapal-dagang-nusantara.jpeg" alt="Lukisan Kapal Dagang" class="asset-auto-path w-full h-full object-cover" />
+                    </div>
+                  </div>
+                  <div class="text-center mt-4">
+                    <h3 class="font-display text-xl font-bold text-white">Kapal Dagang</h3>
+                    <span class="text-xs font-semibold text-ochre">Klik untuk keterangan ↻</span>
+                  </div>
+                </div>
+                <div class="flip-face flip-back bg-white text-[#1E1614] border-4 border-ochre rounded-xl p-6 flex flex-col justify-between shadow-2xl">
+                  <div class="space-y-3">
+                    <h4 class="font-display font-bold text-xl border-b border-alabaster-line pb-2">Kapal Dagang Nusantara</h4>
+                    <p class="text-sm leading-relaxed">
+                      Gambaran armada kapal dagang besar milik Malin Kundang setelah sukses berusaha di negeri seberang.
+                    </p>
+                  </div>
+                  <span class="text-xs font-bold uppercase tracking-wider text-terracotta-dark">Klik untuk menutup ↺</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Artefak 3 -->
+          <div class="flip-scene h-[440px] cursor-pointer" tabindex="0" role="button" aria-label="Kartu Flip Kompas Pelaut" onclick="flipCard(this)" onkeydown="handleFlipKey(event, this)">
+            <div class="flip-card-wrap w-full h-full">
+              <div class="flip-inner">
+                <div class="flip-face flex flex-col items-center justify-between">
+                  <div class="relative w-full h-[335px] flex items-center justify-center">
+                    <div class="tilt-backdrop absolute inset-2 bg-taupe/75 rounded-xl"></div>
+                    <div class="frame-lift relative z-10 w-full h-full overflow-hidden rounded-xl shadow-2xl border-2 border-ochre/60">
+                      <img data-filename="artefak-kompas-pelaut-kuningan.jpeg" loading="lazy" decoding="async" src="assets/artefak-kompas-pelaut-kuningan.jpeg" alt="Kompas Pelaut Kuningan" class="asset-auto-path w-full h-full object-cover" />
+                    </div>
+                  </div>
+                  <div class="text-center mt-4">
+                    <h3 class="font-display text-xl font-bold text-white">Kompas Pelaut</h3>
+                    <span class="text-xs font-semibold text-ochre">Klik untuk keterangan ↻</span>
+                  </div>
+                </div>
+                <div class="flip-face flip-back bg-white text-[#1E1614] border-4 border-ochre rounded-xl p-6 flex flex-col justify-between shadow-2xl">
+                  <div class="space-y-3">
+                    <h4 class="font-display font-bold text-xl border-b border-alabaster-line pb-2">Kompas Pelaut Kuningan</h4>
+                    <p class="text-sm leading-relaxed">
+                      Alat penunjuk arah pelayaran yang menuntun kapal Malin mengarungi lautan hingga berlabuh kembali di Air Manis.
+                    </p>
+                  </div>
+                  <span class="text-xs font-bold uppercase tracking-wider text-terracotta-dark">Klik untuk menutup ↺</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Artefak 4 -->
+          <div class="flip-scene h-[440px] cursor-pointer" tabindex="0" role="button" aria-label="Kartu Flip Perhiasan Minangkabau" onclick="flipCard(this)" onkeydown="handleFlipKey(event, this)">
+            <div class="flip-card-wrap w-full h-full">
+              <div class="flip-inner">
+                <div class="flip-face flex flex-col items-center justify-between">
+                  <div class="relative w-full h-[335px] flex items-center justify-center">
+                    <div class="tilt-backdrop absolute inset-2 bg-taupe/75 rounded-xl"></div>
+                    <div class="frame-lift relative z-10 w-full h-full overflow-hidden rounded-xl shadow-2xl border-2 border-ochre/60">
+                      <img data-filename="artefak-perhiasan-emas-minang.jpeg" loading="lazy" decoding="async" src="assets/artefak-perhiasan-emas-minang.jpeg" alt="Perhiasan Emas Minangkabau" class="asset-auto-path w-full h-full object-cover" />
+                    </div>
+                  </div>
+                  <div class="text-center mt-4">
+                    <h3 class="font-display text-xl font-bold text-white">Perhiasan Adat</h3>
+                    <span class="text-xs font-semibold text-ochre">Klik untuk keterangan ↻</span>
+                  </div>
+                </div>
+                <div class="flip-face flip-back bg-white text-[#1E1614] border-4 border-ochre rounded-xl p-6 flex flex-col justify-between shadow-2xl">
+                  <div class="space-y-3">
+                    <h4 class="font-display font-bold text-xl border-b border-alabaster-line pb-2">Perhiasan Emas Minang</h4>
+                    <p class="text-sm leading-relaxed">
+                      Suntiang dan perhiasan emas adat Minangkabau yang melambangkan kemewahan status sosial Malin dan istrinya.
+                    </p>
+                  </div>
+                  <span class="text-xs font-bold uppercase tracking-wider text-terracotta-dark">Klik untuk menutup ↺</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         BAGIAN 04 — GALERI VISUAL & PESAN MORAL CERITA
+         ========================================================================= -->
+    <section id="pesan-moral" class="scroll-mt-20 bg-alabaster py-16 sm:py-24 border-b border-alabaster-line">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+
+        <!-- Bento Grid Visual Cerita (Teks Lebih Besar & Foto Mengisi Penuh Tanpa Ruang Kosong) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 border-2 border-alabaster-line bg-white mb-14 rounded-xl overflow-hidden shadow-sm">
+          <!-- Kolom Kiri (5 Kolom): Batu & Relief Pantai Air Manis Memanjang Penuh Secara Vertikal -->
+          <div class="lg:col-span-5 border-b lg:border-b-0 lg:border-r border-alabaster-line flex flex-col">
+            <div class="p-6 sm:p-7 border-b border-alabaster-line">
+              <span class="text-xs font-bold uppercase tracking-wider text-terracotta-dark block">
+                Batu &amp; Relief Pantai Air Manis
+              </span>
+              <p class="text-base sm:text-[17px] text-[#1E1614] mt-2 leading-relaxed">
+                Bongkahan batu berbentuk tubuh manusia yang menunduk bersama relief pecahan kapal di Pantai Air Manis dipercaya masyarakat sebagai wujud Malin Kundang.
+              </p>
+            </div>
+            <div class="p-5 flex-1 flex">
+              <div class="w-full h-full min-h-[340px] lg:min-h-[480px] overflow-hidden rounded-lg border border-alabaster-line bg-espresso">
+                <img
+                  data-filename="foto-batu-malin-kundang.webp"
+                  loading="lazy"
+                  decoding="async"
+                  src="assets/foto-batu-malin-kundang.webp"
+                  alt="Batu Malin Kundang di Pantai Air Manis"
+                  class="asset-auto-path w-full h-full object-cover"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Kolom Kanan (7 Kolom) -->
+          <div class="lg:col-span-7 flex flex-col">
+            <!-- Baris 1 -->
+            <div class="grid grid-cols-1 sm:grid-cols-12 border-b border-alabaster-line">
+              <div class="sm:col-span-5 p-4 border-b sm:border-b-0 sm:border-r border-alabaster-line flex items-center justify-center">
+                <div class="w-full aspect-square max-w-[230px] overflow-hidden rounded-lg border border-alabaster-line bg-espresso">
+                  <img
+                    data-filename="potret-malin-kundang-kecil.jpeg"
+                    loading="lazy"
+                    decoding="async"
+                    src="assets/potret-malin-kundang-kecil.jpeg"
+                    alt="Potret Malin Kundang Masa Kecil"
+                    class="asset-auto-path w-full h-full object-cover"
+                  />
+                </div>
+              </div>
+              <div class="sm:col-span-7 p-6 sm:p-7 flex items-center justify-between gap-4">
+                <div>
+                  <span class="text-xs font-bold uppercase tracking-wider text-terracotta-dark block mb-1.5">
+                    Pelajaran dari Cerita
+                  </span>
+                  <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#1E1614] leading-tight">
+                    Pesan Moral Cerita
+                  </h2>
+                </div>
+                <svg class="w-16 h-16 text-terracotta shrink-0" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round">
+                  <path d="M18 14 C36 22, 52 28, 66 36" />
+                  <path d="M12 28 C32 34, 48 40, 68 48" />
+                  <path d="M22 44 C38 48, 50 54, 64 60" />
+                </svg>
+              </div>
+            </div>
+
+            <!-- Baris 2: Kain Songket + Teks Pesan Moral Diperbesar -->
+            <div class="grid grid-cols-1 sm:grid-cols-12 border-b border-alabaster-line">
+              <div class="sm:col-span-5 p-4 border-b sm:border-b-0 sm:border-r border-alabaster-line flex items-center justify-center bg-alabaster/30">
+                <img
+                  data-filename="kain-songket-minangkabau.png"
+                  data-cutout="true"
+                  loading="lazy"
+                  decoding="async"
+                  src="assets/kain-songket-minangkabau.png"
+                  alt="Kain Songket Minangkabau"
+                  class="asset-auto-path cutout-on-light w-full max-w-[235px] h-56 object-contain"
+                />
+              </div>
+              <div class="sm:col-span-7 p-6 sm:p-7 flex flex-col justify-center space-y-4">
+                <p class="text-lg sm:text-[19px] font-medium text-[#1E1614] leading-relaxed">
+                  Pelajaran utama yang terkandung di dalam cerita Malin Kundang adalah seorang anak harus selalu menghormati orang tua yang telah membesarkannya. Selain itu, pelajaran lain yang dapat dipetik adalah kita harus selalu rendah hati dan tidak sombong dengan segala kesuksesan yang sudah diraih.
+                </p>
+                <p class="text-lg sm:text-[19px] font-medium text-[#1E1614] leading-relaxed">
+                  Terakhir, kita juga harus selalu jujur dalam bertindak. Karena kebohongan atau kecurangan yang dilakukan pasti akan terungkap di kemudian hari.
+                </p>
+              </div>
+            </div>
+
+            <!-- Baris 3: Patung Adat Minang + Foto Istri Malin di Pantai (Lebih Tinggi Secara Vertikal) -->
+            <div class="grid grid-cols-1 sm:grid-cols-12 flex-1">
+              <div class="sm:col-span-5 p-5 border-b sm:border-b-0 sm:border-r border-alabaster-line flex flex-col items-center justify-center bg-alabaster/30">
+                <img
+                  data-filename="patung-adat-minangkabau.png"
+                  data-cutout="true"
+                  loading="lazy"
+                  decoding="async"
+                  src="assets/patung-adat-minangkabau.png"
+                  alt="Patung Adat Minangkabau"
+                  class="asset-auto-path cutout-on-light w-full max-w-[220px] h-56 object-contain"
+                />
+                <p class="text-sm sm:text-base font-bold text-[#1E1614] mt-3 text-center leading-snug">
+                  Warisan Budaya Sumatra Barat
+                </p>
+              </div>
+              <div class="sm:col-span-7 p-4 flex">
+                <div class="w-full h-full min-h-[270px] sm:min-h-[300px] overflow-hidden rounded-lg border border-alabaster-line bg-espresso">
+                  <img
+                    data-filename="lukisan-istri-malin-di-pantai.jpeg"
+                    loading="lazy"
+                    decoding="async"
+                    src="assets/lukisan-istri-malin-di-pantai.jpeg"
+                    alt="Istri Malin Kundang di Tepi Pantai"
+                    class="asset-auto-path w-full h-full object-cover object-center"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Banner Pesan Moral Kuning (#F4C430) + Patung Batu Malin Bersujud (Diperbesar) -->
+        <div class="bg-ochre text-[#1E1614] px-6 py-8 sm:px-10 sm:py-12 rounded-xl shadow-md border border-espresso/15">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 space-y-6">
+              <span class="inline-block px-3 py-1 bg-espresso text-ochre text-xs font-bold uppercase tracking-wider rounded">
+                Inti Pesan Moral
+              </span>
+              <p class="font-display text-2xl sm:text-3xl font-bold text-[#1E1614] leading-snug">
+                “Seorang anak harus selalu menghormati orang tua yang telah membesarkannya, tetap rendah hati atas kesuksesan yang diraih, serta selalu jujur dalam bertindak.”
+              </p>
+              <div class="flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onclick="jumpToSection(event, 'cerita-lengkap')"
+                  class="px-6 py-4 bg-espresso hover:bg-espresso-card text-white text-sm font-bold rounded-lg inline-flex items-center gap-3 shadow transition-colors"
+                >
+                  <span>Baca Ulang Cerita</span>
+                  <span>↑</span>
+                </button>
+                <button
+                  type="button"
+                  onclick="jumpToSection(event, 'sumber-cerita')"
+                  class="px-6 py-4 border-2 border-[#1E1614] text-[#1E1614] hover:bg-espresso hover:text-white text-sm font-bold rounded-lg inline-flex items-center gap-3 transition-colors"
+                >
+                  <span>Lihat Peristiwa Utama</span>
+                  <span>↓</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 flex flex-col items-center lg:items-end">
+              <img
+                data-filename="patung-batu-malin-bersujud.png"
+                data-cutout="true"
+                loading="lazy"
+                decoding="async"
+                src="assets/patung-batu-malin-bersujud.png"
+                alt="Patung Batu Malin Kundang Bersujud"
+                class="asset-auto-path cutout-on-light w-full max-w-[380px] h-60 sm:h-64 object-contain"
+              />
+              <span class="text-xs font-bold uppercase tracking-wider text-[#1E1614] mt-1">
+                Batu Malin Kundang • Pantai Air Manis
+              </span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         BAGIAN 05 — TIGA PERISTIWA UTAMA & SUMBER REFERENSI
+         ========================================================================= -->
+    <section id="sumber-cerita" class="scroll-mt-20 bg-alabaster py-16 sm:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+
+        <div class="mb-10">
+          <span class="text-xs font-bold uppercase tracking-wider text-terracotta-dark block mb-1">
+            Ringkasan Alur &amp; Referensi
+          </span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#1E1614]">
+            Tiga Peristiwa Utama &amp; Sumber Cerita
+          </h2>
+        </div>
+
+        <!-- 3 Kartu Lukisan Peristiwa Utama -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-7 mb-12">
+          <article class="bg-white border-2 border-alabaster-line rounded-xl overflow-hidden shadow-sm flex flex-col">
+            <div class="p-3 pb-0">
+              <div class="aspect-[4/4] w-full overflow-hidden rounded-lg bg-espresso">
+                <img
+                  data-filename="ilustrasi-ibu-mande-berdoa.png"
+                  loading="lazy"
+                  decoding="async"
+                  src="assets/ilustrasi-ibu-mande-berdoa.png"
+                  alt="Ibu Mande Berdoa di Pantai"
+                  class="asset-auto-path w-full h-full object-cover"
+                />
+              </div>
+            </div>
+            <div class="p-5 flex-1">
+              <span class="text-xs font-bold uppercase tracking-wider text-terracotta-dark">Peristiwa 01</span>
+              <h3 class="font-display text-xl font-bold text-[#1E1614] mt-1">Penantian Ibu Mande</h3>
+              <p class="text-[15px] text-[#2E2420] mt-2 leading-relaxed">
+                Selama bertahun-tahun, Ibu Mande memandangi laut sambil berdoa agar Malin selamat dan kembali ke desa.
+              </p>
+            </div>
+          </article>
+
+          <article class="bg-white border-2 border-alabaster-line rounded-xl overflow-hidden shadow-sm flex flex-col">
+            <div class="p-3 pb-0">
+              <div class="aspect-[4/4] w-full overflow-hidden rounded-lg bg-espresso">
+                <img
+                  data-filename="lukisan-malin-mengingkari-ibu.jpeg"
+                  loading="lazy"
+                  decoding="async"
+                  src="assets/lukisan-malin-mengingkari-ibu.jpeg"
+                  alt="Malin Mengingkari Ibunya"
+                  class="asset-auto-path w-full h-full object-cover"
+                />
+              </div>
+            </div>
+            <div class="p-5 flex-1">
+              <span class="text-xs font-bold uppercase tracking-wider text-terracotta-dark">Peristiwa 02</span>
+              <h3 class="font-display text-xl font-bold text-[#1E1614] mt-1">Pengingkaran di Dermaga</h3>
+              <p class="text-[15px] text-[#2E2420] mt-2 leading-relaxed">
+                Karena malu kepada istrinya, Malin mendorong Ibu Mande dan tidak mengakuinya sebagai ibu kandung.
+              </p>
+            </div>
+          </article>
+
+          <article class="bg-white border-2 border-alabaster-line rounded-xl overflow-hidden shadow-sm flex flex-col">
+            <div class="p-3 pb-0">
+              <div class="aspect-[4/4] w-full overflow-hidden rounded-lg bg-espresso">
+                <img
+                  data-filename="lukisan-badai-kapal-malin.jpeg"
+                  loading="lazy"
+                  decoding="async"
+                  src="assets/lukisan-badai-kapal-malin.jpeg"
+                  alt="Badai Besar dan Kutukan Batu"
+                  class="asset-auto-path w-full h-full object-cover"
+                />
+              </div>
+            </div>
+            <div class="p-5 flex-1">
+              <span class="text-xs font-bold uppercase tracking-wider text-terracotta-dark">Peristiwa 03</span>
+              <h3 class="font-display text-xl font-bold text-[#1E1614] mt-1">Badai &amp; Kutukan Batu</h3>
+              <p class="text-[15px] text-[#2E2420] mt-2 leading-relaxed">
+                Setelah Ibu Mande berdoa, badai besar menyambar kapal Malin hingga hancur dan tubuhnya berubah menjadi batu.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Sumber Referensi Resmi (Naskah Cerita & Backsound) -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Sumber 1: Naskah Cerita -->
+          <div class="bg-espresso text-white rounded-xl p-6 sm:p-7 flex flex-col justify-between gap-5">
+            <div class="space-y-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-ochre">Sumber Naskah Cerita</span>
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-white leading-snug">
+                Indonesia Kaya — Cerita Rakyat Sumatra Barat: Legenda Malin Kundang
+              </h3>
+              <p class="text-sm text-[#F2EDE6]">
+                Teks cerita lengkap diadaptasi langsung dari Pustaka Indonesia (indonesiakaya.com).
+              </p>
+            </div>
+            <a
+              href="https://indonesiakaya.com/pustaka-indonesia/cerita-rakyat-sumatra-barat-legenda-malin-kundang/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="self-start px-5 py-3 bg-ochre hover:bg-ochre-hover text-[#1E1614] text-sm font-bold rounded-lg transition-colors"
+            >
+              Buka Sumber Indonesia Kaya ↗
+            </a>
+          </div>
+
+          <!-- Sumber 2: Backsound (Musik Latar) -->
+          <div class="bg-espresso text-white rounded-xl p-6 sm:p-7 flex flex-col justify-between gap-5">
+            <div class="space-y-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-ochre">Sumber Backsound (Musik Latar)</span>
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-white leading-snug">
+                Musik Latar Pelayaran — YouTube (backsound.mp3)
+              </h3>
+              <p class="text-sm text-[#F2EDE6]">
+                Audio latar pengiring suasana cerita rakyat Legenda Malin Kundang yang diputar berulang.
+              </p>
+            </div>
+            <a
+              href="https://youtu.be/fE1fWW05qXM?si=uO6SRMxdm7nV1mRB"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="self-start px-5 py-3 bg-ochre hover:bg-ochre-hover text-[#1E1614] text-sm font-bold rounded-lg transition-colors"
+            >
+              Buka Sumber Backsound ↗
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       PITA TEKS BERJALAN BAWAH (Tengah Vertikal & Loop Tak Terbatas)
+       ========================================================================= -->
+  <div class="marquee-container relative bg-taupe text-white h-16 sm:h-20 border-t border-espresso/40 overflow-visible z-20">
+    <div class="overflow-x-clip overflow-y-visible h-full flex items-center">
+      <div class="marquee-track">
+        <!-- Grup 1 (Cukup panjang agar tidak pernah habis bahkan di layar lebar) -->
+        <div class="marquee-group">
+          <span class="font-display text-2xl sm:text-4xl font-bold leading-none whitespace-nowrap">Pantai Air Manis, Padang</span>
+          <div class="relative h-20 sm:h-24 w-16 sm:w-20 -mt-3 shrink-0 flex items-center justify-center">
+            <img data-filename="patung-malin-bersimpuh.png" data-cutout="true" src="assets/patung-malin-bersimpuh.png" alt="Patung Malin Kundang Bersimpuh" class="asset-auto-path w-full h-full object-contain" />
+          </div>
+          <span class="font-display text-2xl sm:text-4xl font-bold leading-none whitespace-nowrap">Sumatra Barat</span>
+          <div class="relative h-20 sm:h-24 w-16 sm:w-20 -mt-3 shrink-0 flex items-center justify-center">
+            <img data-filename="patung-malin-bersimpuh.png" data-cutout="true" src="assets/patung-malin-bersimpuh.png" alt="Patung Malin Kundang Bersimpuh" class="asset-auto-path w-full h-full object-contain" />
+          </div>
+          <span class="font-display text-2xl sm:text-4xl font-bold leading-none whitespace-nowrap">Legenda Malin Kundang</span>
+          <div class="relative h-20 sm:h-24 w-16 sm:w-20 -mt-3 shrink-0 flex items-center justify-center">
+            <img data-filename="patung-malin-bersimpuh.png" data-cutout="true" src="assets/patung-malin-bersimpuh.png" alt="Patung Malin Kundang Bersimpuh" class="asset-auto-path w-full h-full object-contain" />
+          </div>
+          <span class="font-display text-2xl sm:text-4xl font-bold leading-none whitespace-nowrap">Cerita Rakyat Indonesia</span>
+          <div class="relative h-20 sm:h-24 w-16 sm:w-20 -mt-3 shrink-0 flex items-center justify-center">
+            <img data-filename="patung-malin-bersimpuh.png" data-cutout="true" src="assets/patung-malin-bersimpuh.png" alt="Patung Malin Kundang Bersimpuh" class="asset-auto-path w-full h-full object-contain" />
+          </div>
+        </div>
+
+        <!-- Grup 2 (Duplikat identik agar loop mulus tanpa celah kosong) -->
+        <div class="marquee-group" aria-hidden="true">
+          <span class="font-display text-2xl sm:text-4xl font-bold leading-none whitespace-nowrap">Pantai Air Manis, Padang</span>
+          <div class="relative h-20 sm:h-24 w-16 sm:w-20 -mt-3 shrink-0 flex items-center justify-center">
+            <img data-filename="patung-malin-bersimpuh.png" data-cutout="true" src="assets/patung-malin-bersimpuh.png" alt="" class="asset-auto-path w-full h-full object-contain" />
+          </div>
+          <span class="font-display text-2xl sm:text-4xl font-bold leading-none whitespace-nowrap">Sumatra Barat</span>
+          <div class="relative h-20 sm:h-24 w-16 sm:w-20 -mt-3 shrink-0 flex items-center justify-center">
+            <img data-filename="patung-malin-bersimpuh.png" data-cutout="true" src="assets/patung-malin-bersimpuh.png" alt="" class="asset-auto-path w-full h-full object-contain" />
+          </div>
+          <span class="font-display text-2xl sm:text-4xl font-bold leading-none whitespace-nowrap">Legenda Malin Kundang</span>
+          <div class="relative h-20 sm:h-24 w-16 sm:w-20 -mt-3 shrink-0 flex items-center justify-center">
+            <img data-filename="patung-malin-bersimpuh.png" data-cutout="true" src="assets/patung-malin-bersimpuh.png" alt="" class="asset-auto-path w-full h-full object-contain" />
+          </div>
+          <span class="font-display text-2xl sm:text-4xl font-bold leading-none whitespace-nowrap">Cerita Rakyat Indonesia</span>
+          <div class="relative h-20 sm:h-24 w-16 sm:w-20 -mt-3 shrink-0 flex items-center justify-center">
+            <img data-filename="patung-malin-bersimpuh.png" data-cutout="true" src="assets/patung-malin-bersimpuh.png" alt="" class="asset-auto-path w-full h-full object-contain" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       FOOTER
+       ========================================================================= -->
+  <footer class="espresso-surface text-white pt-14 pb-8 border-t border-white/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-white/15">
+        <div class="md:col-span-5 space-y-4">
+          <img
+            data-filename="logo-malin-kundang.jpeg"
+            src="assets/logo-malin-kundang.jpeg"
+            alt="Logo Malin Kundang"
+            class="asset-auto-path logo-on-dark h-12 w-auto object-contain rounded"
+          />
+          <p class="text-sm text-[#F2EDE6] leading-relaxed max-w-sm">
+            Media Pembelajaran Interaktif Cerita Rakyat Sumatra Barat: Legenda Malin Kundang.
+          </p>
+        </div>
+
+        <div class="md:col-span-4 space-y-3 text-sm">
+          <p class="font-bold uppercase tracking-wider text-ochre">Menu Halaman</p>
+          <ul class="space-y-2 text-[#F2EDE6]">
+            <li><a href="#beranda" onclick="jumpToSection(event, 'beranda')" class="hover:text-ochre">01. Beranda</a></li>
+            <li><a href="#cerita-lengkap" onclick="jumpToSection(event, 'cerita-lengkap')" class="hover:text-ochre">02. Cerita Lengkap</a></li>
+            <li><a href="#tokoh-artefak" onclick="jumpToSection(event, 'tokoh-artefak')" class="hover:text-ochre">03. Tokoh &amp; Artefak</a></li>
+            <li><a href="#pesan-moral" onclick="jumpToSection(event, 'pesan-moral')" class="hover:text-ochre">04. Pesan Moral</a></li>
+            <li><a href="#sumber-cerita" onclick="jumpToSection(event, 'sumber-cerita')" class="hover:text-ochre">05. Peristiwa &amp; Sumber</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-3 space-y-3 text-sm">
+          <p class="font-bold uppercase tracking-wider text-ochre">Lokasi Legenda</p>
+          <p class="text-[#F2EDE6] leading-relaxed">
+            Desa Air Manis, Kecamatan Padang Selatan, Kota Padang, Sumatra Barat.
+          </p>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#EAE3DA]">
+        <span>Cerita Rakyat Sumatra Barat — Legenda Malin Kundang</span>
+        <span>Media Pembelajaran Cerita Rakyat Indonesia</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       SCRIPT INTERAKTIF, AUDIO (BACKSOUND + SFX), TRANSISI KERTAS & ASET
+       ========================================================================= -->
+  <script>
+    /**
+     * 0. SISTEM AUDIO LENGKAP (BACKSOUND LOOPING + SFX TOMBOL + SFX PAGE FLIP)
+     *    Nama file bersih di folder assets/:
+     *    - Backsound: "backsound.mp3"
+     *    - Button SFX: "sfx-tekan-tombol.mp3"
+     *    - Page Flip SFX: "sfx-balik-halaman.mp3"
+     */
+    const AUDIO_FILES = {
+      bgm: 'backsound.mp3',
+      button: 'sfx-tekan-tombol.mp3',
+      pageFlip: 'sfx-balik-halaman.mp3'
+    };
+
+    function createAutoPathAudio(fileName, options = {}) {
+      const audio = new Audio();
+      audio.preload = options.preload || 'auto';
+      audio.loop = Boolean(options.loop);
+      audio.volume = options.volume !== undefined ? options.volume : 1;
+
+      const candidates = [
+        'assets/' + fileName,
+        './' + fileName
+      ];
+      if (options.legacyName) {
+        candidates.push('assets/' + encodeURIComponent(options.legacyName));
+        candidates.push('./' + encodeURIComponent(options.legacyName));
+      }
+
+      let idx = 0;
+      audio.addEventListener('error', () => {
+        idx += 1;
+        if (idx < candidates.length) {
+          audio.src = candidates[idx];
+          audio.load();
+        }
+      });
+
+      audio.src = candidates[0];
+      return audio;
+    }
+
+    const bgmAudio = createAutoPathAudio(AUDIO_FILES.bgm, {
+      loop: true,
+      volume: 0.32,
+      preload: 'auto'
+    });
+
+    const buttonSfxAudio = createAutoPathAudio(AUDIO_FILES.button, {
+      loop: false,
+      volume: 0.72,
+      preload: 'auto',
+      legacyName: 'dragon-studio-button-press-382713.mp3'
+    });
+
+    const pageFlipSfxAudio = createAutoPathAudio(AUDIO_FILES.pageFlip, {
+      loop: false,
+      volume: 0.85,
+      preload: 'auto',
+      legacyName: 'freesound_community-page-flip-47177.mp3'
+    });
+
+    let userManuallyMutedBgm = false;
+
+    function updateBgmButtonUI() {
+      const iconEl = document.getElementById('bgmIcon');
+      const labelEl = document.getElementById('bgmLabel');
+      const btnEl = document.getElementById('bgmToggleBtn');
+      const isPlaying = !bgmAudio.paused && !bgmAudio.ended;
+
+      if (iconEl) iconEl.textContent = isPlaying ? '🔊' : '🔇';
+      if (labelEl) labelEl.textContent = isPlaying ? 'Musik: Aktif' : 'Putar Musik';
+      if (btnEl) {
+        if (isPlaying) {
+          btnEl.classList.add('bg-ochre', 'text-[#1E1614]');
+          btnEl.classList.remove('text-ochre');
+        } else {
+          btnEl.classList.remove('bg-ochre', 'text-[#1E1614]');
+          btnEl.classList.add('text-ochre');
+        }
+      }
+    }
+
+    function startBacksoundNow() {
+      if (userManuallyMutedBgm) return;
+      if (!bgmAudio.paused) {
+        updateBgmButtonUI();
+        return;
+      }
+      const playPromise = bgmAudio.play();
+      if (playPromise !== undefined) {
+        playPromise
+          .then(() => {
+            updateBgmButtonUI();
+          })
+          .catch(() => {
+            updateBgmButtonUI();
+          });
+      }
+    }
+
+    function toggleBacksound() {
+      playButtonSfx();
+      if (bgmAudio.paused) {
+        userManuallyMutedBgm = false;
+        bgmAudio.play()
+          .then(() => updateBgmButtonUI())
+          .catch(() => updateBgmButtonUI());
+      } else {
+        userManuallyMutedBgm = true;
+        bgmAudio.pause();
+        updateBgmButtonUI();
+      }
+    }
+
+    function playOneShotAudio(baseAudio) {
+      try {
+        const instance = baseAudio.cloneNode();
+        instance.volume = baseAudio.volume;
+        instance.play().catch(() => {
+          baseAudio.currentTime = 0;
+          baseAudio.play().catch(() => {});
+        });
+      } catch (e) {
+        try {
+          baseAudio.currentTime = 0;
+          baseAudio.play().catch(() => {});
+        } catch (err) {}
+      }
+    }
+
+    function playButtonSfx() {
+      playOneShotAudio(buttonSfxAudio);
+    }
+
+    function playPageFlipSfx() {
+      playOneShotAudio(pageFlipSfxAudio);
+    }
+
+    function initGlobalAudioInteractions() {
+      bgmAudio.addEventListener('play', updateBgmButtonUI);
+      bgmAudio.addEventListener('pause', updateBgmButtonUI);
+
+      // Buka kunci audio otomatis pada interaksi pertama pengguna (aturan autoplay browser)
+      const unlockAudioOnFirstGesture = () => {
+        if (!userManuallyMutedBgm && bgmAudio.paused) {
+          startBacksoundNow();
+        }
+      };
+      ['pointerdown', 'touchstart', 'keydown'].forEach((evt) => {
+        document.addEventListener(evt, unlockAudioOnFirstGesture, { passive: true });
+      });
+
+      // Delegasi SFX tombol & page-flip di seluruh dokumen
+      document.addEventListener('click', (event) => {
+        const pageFlipTrigger = event.target.closest('[data-page-flip]');
+        if (pageFlipTrigger) {
+          playPageFlipSfx();
+          return;
+        }
+
+        const interactiveTrigger = event.target.closest('button, a[href], .flip-scene');
+        if (interactiveTrigger && interactiveTrigger.id !== 'bgmToggleBtn') {
+          playButtonSfx();
+        }
+      });
+    }
+
+    /**
+     * 1. NASKAH CERITA LENGKAP WORD-FOR-WORD DARI INDONESIA KAYA
+     */
+    const STORY_CHAPTERS = [
+      {
+        num: '01',
+        title: 'Ibu Mande Rubayah dan Malin Kundang',
+        stagePlace: 'Desa Air Manis, Sumatra Barat',
+        stageSummary: 'Ibu Mande Rubayah membesarkan Malin seorang diri di desa nelayan Air Manis hingga Malin beranjak dewasa.',
+        leftImg: 'ilustrasi-malin-kundang-pesisir.png',
+        carouselImg: 'pantai-air-manis-padang.jpeg',
+        rightImg: 'ilustrasi-ibu-mande-berdoa.png',
+        rightNote: 'Malin mendapat panggilan Malin Kundang karena sering dikundang-kundang (dibawa ke mana saja) oleh ibunya.',
+        paragraphs: [
+          'Pada zaman dahulu, di sebuah desa nelayan di Air Manis, Sumatra Barat, hiduplah satu keluarga nelayan. Karena kebutuhan keuangan keluarga, sang ayah akhirnya memutuskan untuk pergi merantau menyebrangi lautan.',
+          'Namun, sang ayah tidak pernah kembali ke kampung dan meninggalkan istrinya, Mande Rubayah. Sang istri kemudian membesarkan anak mereka, Malin, seorang diri. Oleh sang ibu, Malin sering dikundang-kundang (dibawa ke mana saja). Oleh karena itu, sang anak mendapat panggilan baru, Malin Kundang.',
+          'Malin tumbuh sebagai anak yang pintar, tapi sedikit nakal. Malin sering mengejar ayam dan memukul mereka dengan sapu. Suatu hari, ketika Malin sedang mengejar ayam, Malin terjatuh dan tangannya terbentur sebuah batu. Luka itu meninggalkan bekas di lengannya.',
+          'Beranjak dewasa, Malin merasa iba pada ibunya yang harus bersusah payah menafkahi mereka, sehingga berniat untuk merantau bersama sebuah kapal dagang. Ketika menceritakan tentang niatnya, sang ibu tidak mengizinkan Malin untuk pergi.',
+          'Ibu Mande tidak rela ditinggal anak semata wayangnya. Ibu Mande juga takut Malin akan menjadi seperti ayahnya yang pergi dan tidak pernah kembali ke kampung.'
+        ]
+      },
+      {
+        num: '02',
+        title: 'Malin Kundang Merantau dan Menjadi Sukses',
+        stagePlace: 'Perantauan & Bandar Dagang',
+        stageSummary: 'Malin bekerja sangat rajin hingga memiliki 100 pekerja, kapal dagang sendiri, dan menikahi anak saudagar kaya.',
+        leftImg: 'lukisan-kapal-dagang-nusantara.jpeg',
+        carouselImg: 'lukisan-kapal-dagang-nusantara.jpeg',
+        rightImg: 'ilustrasi-ibu-mande-berdoa.png',
+        rightNote: 'Selama bertahun-tahun di desa, Ibu Mande memandangi laut sambil berdoa agar Malin selamat.',
+        paragraphs: [
+          'Meski ditolak sang ibu, Malin tidak berhenti membujuknya. Melihat kegigihan Malin, Ibu Mande pun mengizinkannya pergi, meski dengan berat hati. Setelah meyakinkan ibunya bahwa dirinya akan baik-baik saja, Malin pun pamit dan meninggalkan Ibu Mande seorang diri di desa.',
+          'Ketika sedang berlayar dalam perantauannya, sebuah kejadian buruk menimpa kapal yang ditumpangi Malin sehingga ia terdampar di sebuah pantai. Warga desa di pantai tersebut menyambut dan membantu Malin untuk tinggal dan bekerja di sana.',
+          'Malin bekerja dengan sangat rajin mengolah tanah desa yang subur dan menjadi semakin sukses. Malin memiliki 100 orang pekerja dan sejumlah kapal dagang sendiri. Setelah berhasil menjadi orang kaya, Malin pun mempersunting anak seorang saudagar kaya.',
+          'Sementara itu, Ibu Mande tidak pernah mendapatkan kabar apapun dari Malin selepas kepergiannya. Selama bertahun-tahun, Ibu Mande hanya bisa memandangi laut sambil berdoa agar anaknya selamat dan mengirimkan kabar, atau bahkan kembali ke desa.',
+          'Setiap kali ada kapal besar yang bersandar di desa, Ibu Mande selalu bertanya kepada nakhoda dan awak kapal tentang anaknya. Namun, tidak pernah ada yang membawa kabar atau titipan dari Malin.'
+        ]
+      },
+      {
+        num: '03',
+        title: 'Malin Kundang Pulang ke Kampung Halaman',
+        stagePlace: 'Pesisir Pantai Desa Air Manis',
+        stageSummary: 'Kapal besar Malin berlabuh di kampung halamannya dan Ibu Mande mengenali bekas luka di lengan Malin.',
+        leftImg: 'ilustrasi-nelayan-dan-warga-dermaga.png',
+        carouselImg: 'lukisan-istri-malin-di-pantai.jpeg',
+        rightImg: 'ilustrasi-istri-malin-kundang.jpeg',
+        rightNote: 'Dari dekat, Ibu Mande melihat bekas luka di lengan pemuda berpakaian mewah itu dan yakin ia adalah Malin.',
+        paragraphs: [
+          'Suatu ketika, Malin bersama istri dan beberapa anak buah kapal pergi berlayar menggunakan kapal yang besar. Setelah berlayar beberapa saat, kapalnya berlabuh di suatu pulau. Tanpa disadari, ternyata itu adalah kampung halaman Malin.',
+          'Melihat kapal besar yang berlabuh, warga desa, termasuk Ibu Mande beramai-ramai berkumpul di tepi pantai. Mereka ingin menyambut kapal yang dikira milik seorang sultan atau pangeran itu.',
+          'Dari kejauhan, terlihat sepasang pemuda dan pemudi berdiri di anjungan, mengenakan pakaian yang mewah. Ibu Mande melihat dan menyadari bahwa sang pemuda adalah Malin. Segera setelah kapal berlabuh dan kedua pemuda itu turun dari kapal, Ibu Mande berlari mendekati anaknya.',
+          'Dari dekat, Ibu Mande melihat bekas luka di lengan sang pemuda dan menjadi semakin yakin bahwa pemuda itu adalah Malin. Ia kemudian memeluk Malin, sambil memanggil namanya dan bertanya tentang kabarnya.'
+        ]
+      },
+      {
+        num: '04',
+        title: 'Malin Kundang Durhaka',
+        stagePlace: 'Dermaga Pantai Air Manis',
+        stageSummary: 'Karena malu kepada istrinya, Malin mendorong Ibu Mande dan menolak mengakuinya sebagai ibu.',
+        leftImg: 'lukisan-malin-mengingkari-ibu.jpeg',
+        carouselImg: 'lukisan-malin-mengingkari-ibu.jpeg',
+        rightImg: 'ilustrasi-istri-malin-kundang.jpeg',
+        rightNote: 'Selama ini Malin mengaku kepada istrinya bahwa kedua orang tuanya adalah bangsawan dan sudah meninggal.',
+        paragraphs: [
+          'Istri Malin yang berdiri di dekat Malin, terkejut melihat seorang wanita tua berpakaian compang-camping memeluk suaminya sambil mengaku sebagai ibunya. Maklum, selama ini Malin mengaku bahwa kedua orang tuanya adalah bangsawan dan sudah meninggal.',
+          'Istri Malin pun bertanya kepada Malin tentang siapa wanita itu sebenarnya. Karena malu kepada istrinya, Malin kemudian mendorong ibunya dan berkata kasar kepada Ibu Mande.',
+          'Malin tidak mengakuinya sebagai ibu dan mengatakan bahwa ibunya tidak seperti Ibu Mande yang kotor dan miskin. Setelah itu, Malin memerintahkan istri dan anak buahnya untuk bergegas kembali ke kapal untuk berlayar.'
+        ]
+      },
+      {
+        num: '05',
+        title: 'Malin Kundang Dikutuk Menjadi Batu',
+        stagePlace: 'Batu Malin Kundang, Air Manis',
+        stageSummary: 'Setelah Ibu Mande berdoa, badai besar datang menyambar kapal Malin dan mengubah tubuhnya menjadi batu.',
+        leftImg: 'lukisan-badai-kapal-malin.jpeg',
+        carouselImg: 'lukisan-badai-kapal-malin.jpeg',
+        rightImg: 'foto-batu-malin-kundang.webp',
+        rightNote: 'Masyarakat setempat mempercayai bongkahan batu berbentuk manusia menunduk itu adalah tubuh Malin Kundang.',
+        paragraphs: [
+          'Ibu Mande yang sudah tua renta terkapar di pasir, menangis, dan sakit hati sampai pingsan. Setelah akhirnya tersadar, Ibu Mande tinggal sendiri di pantai dan warga desa yang tadinya ramai sudah meninggalkannya. Ibu Mande juga melihat bahwa kapal Malin dan istrinya sudah berlayar jauh dari pantai. Sambil menangis, Ibu Mande berlutut sambil mengangkat tangan untuk berdoa kepada Tuhan.',
+          'Ibu Mande berdoa jika pemuda tadi bukan Malin Kundang, Ibu Mande memaafkan perbuatannya. Tapi, jika pemuda itu adalah benar Malin Kundang, maka Ibu Mande mengutuknya untuk menjadi sebuah batu.',
+          'Setelah Ibu Mande berdoa, langit yang tadinya cerah tiba-tiba berubah menjadi gelap. Hujan deras dan badai pun muncul. Kapal Malin yang sedang berlayar pun hancur berkeping-keping disambar petir.',
+          'Keesokan harinya ketika badai sudah reda, puing-puing kapal yang sudah berubah menjadi batu tersapu ombak ke suatu pulau. Di antara puing-puing yang terdampar di pantai, ada satu bongkahan batu yang berbentuk seperti tubuh manusia yang menunduk, beserta ikan teri, ikan belanak, dan ikan tenggiri yang berenang di sela-sela batu itu.',
+          'Masyarakat setempat mempercayai batu itu adalah tubuh Malin yang dikutuk berubah menjadi batu karena durhaka kepada ibunya, dan ikan-ikan di sekitarnya adalah serpihan tubuh istri Malin yang sedang mencari suaminya.'
+        ]
+      }
+    ];
+
+    let currentChapterIndex = 0;
+    let isReadAllMode = false;
+
+    function triggerPaperTurnAnimation(direction) {
+      const leaf = document.getElementById('paperTurnLeaf');
+      if (!leaf) return;
+      leaf.classList.remove('paper-flip-next', 'paper-flip-prev');
+      void leaf.offsetWidth;
+      leaf.classList.add(direction === 'prev' ? 'paper-flip-prev' : 'paper-flip-next');
+    }
+
+    /**
+     * 2. PEMUATAN ASET TEROPTIMASI (ENCODE URI, CACHE BLOB WEBP, IDLE PROCESSING)
+     */
+    const alphaCutoutCache = {};
+    const alphaCutoutPending = {};
+    const scheduleIdleTask = window.requestIdleCallback
+      ? (cb) => window.requestIdleCallback(cb, { timeout: 900 })
+      : (cb) => setTimeout(cb, 30);
+
+    function applyCachedCutout(imgEl, url) {
+      imgEl.dataset.cutoutApplied = 'true';
+      imgEl.src = url;
+      imgEl.classList.add('cutout-alpha-ready');
+    }
+
+    function removeWhiteBackground(imgEl) {
+      const fileName = imgEl.getAttribute('data-filename');
+      if (!fileName || imgEl.dataset.cutoutApplied === 'true') return;
+
+      if (alphaCutoutCache[fileName]) {
+        applyCachedCutout(imgEl, alphaCutoutCache[fileName]);
+        return;
+      }
+
+      if (alphaCutoutPending[fileName]) {
+        alphaCutoutPending[fileName].push(imgEl);
+        return;
+      }
+
+      alphaCutoutPending[fileName] = [imgEl];
+
+      scheduleIdleTask(() => {
+        try {
+          // Skala maksimal 420px agar proses flood-fill 4.6x lebih ringan tanpa mengurangi ketajaman UI
+          const maxDim = 420;
+          const scale = Math.min(1, maxDim / Math.max(imgEl.naturalWidth || 1, imgEl.naturalHeight || 1));
+          const w = Math.max(1, Math.round(imgEl.naturalWidth * scale));
+          const h = Math.max(1, Math.round(imgEl.naturalHeight * scale));
+
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d', { willReadFrequently: true });
+          ctx.drawImage(imgEl, 0, 0, w, h);
+
+          const imgData = ctx.getImageData(0, 0, w, h);
+          const data = imgData.data;
+
+          const isWhitePixel = (idx) => {
+            const r = data[idx], g = data[idx + 1], b = data[idx + 2], a = data[idx + 3];
+            if (a < 20) return true;
+            const minC = Math.min(r, g, b);
+            const maxC = Math.max(r, g, b);
+            return minC > 224 && (maxC - minC) < 28;
+          };
+
+          const visited = new Uint8Array(w * h);
+          const queue = new Int32Array(w * h);
+          let head = 0, tail = 0;
+
+          const enqueue = (x, y) => {
+            const p = y * w + x;
+            if (visited[p]) return;
+            if (isWhitePixel(p * 4)) {
+              visited[p] = 1;
+              queue[tail++] = p;
+            }
+          };
+
+          for (let x = 0; x < w; x++) {
+            enqueue(x, 0);
+            enqueue(x, h - 1);
+          }
+          for (let y = 0; y < h; y++) {
+            enqueue(0, y);
+            enqueue(w - 1, y);
+          }
+
+          while (head < tail) {
+            const p = queue[head++];
+            const x = p % w;
+            const y = (p - x) / w;
+            data[p * 4 + 3] = 0;
+            if (x > 0) enqueue(x - 1, y);
+            if (x < w - 1) enqueue(x + 1, y);
+            if (y > 0) enqueue(x, y - 1);
+            if (y < h - 1) enqueue(x, y + 1);
+          }
+
+          ctx.putImageData(imgData, 0, 0);
+
+          const finishWithUrl = (finalUrl) => {
+            alphaCutoutCache[fileName] = finalUrl;
+            const targets = alphaCutoutPending[fileName] || [];
+            delete alphaCutoutPending[fileName];
+            targets.forEach((el) => applyCachedCutout(el, finalUrl));
+          };
+
+          if (canvas.toBlob) {
+            canvas.toBlob((blob) => {
+              if (blob) {
+                finishWithUrl(URL.createObjectURL(blob));
+              } else {
+                finishWithUrl(canvas.toDataURL('image/png'));
+              }
+            }, 'image/webp', 0.88);
+          } else {
+            finishWithUrl(canvas.toDataURL('image/png'));
+          }
+        } catch (err) {
+          delete alphaCutoutPending[fileName];
+        }
+      });
+    }
+
+    function bindAssetImage(imgEl, fileName) {
+      if (!imgEl || !fileName) return;
+      imgEl.setAttribute('data-filename', fileName);
+      imgEl.dataset.cutoutApplied = 'false';
+      imgEl.dataset.fallbackTried = 'false';
+
+      const encodedAssetsUrl = encodeURI('assets/' + fileName);
+      const encodedRootUrl = encodeURI('./' + fileName);
+
+      imgEl.onload = function () {
+        if (this.getAttribute('data-cutout') === 'true') {
+          removeWhiteBackground(this);
+        }
+      };
+
+      imgEl.onerror = function () {
+        if (this.dataset.fallbackTried === 'false') {
+          this.dataset.fallbackTried = 'true';
+          this.src = encodedRootUrl;
+        } else {
+          this.onerror = null;
+          if (fileName === 'logo-malin-kundang.jpeg') {
+            this.classList.add('hidden');
+            const fallbackText = this.parentElement && this.parentElement.querySelector('.logo-text-fallback');
+            if (fallbackText) {
+              fallbackText.classList.remove('hidden');
+              fallbackText.classList.add('flex');
+            }
+          }
+        }
+      };
+
+      // Hindari reset src apabila atribut HTML sudah mengarah ke URL yang sama
+      if (!imgEl.getAttribute('src') || imgEl.getAttribute('src') !== encodedAssetsUrl) {
+        imgEl.src = encodedAssetsUrl;
+      } else if (imgEl.complete && imgEl.naturalWidth > 0 && imgEl.getAttribute('data-cutout') === 'true') {
+        removeWhiteBackground(imgEl);
+      }
+    }
+
+    function initAllAssets() {
+      document.querySelectorAll('img.asset-auto-path[data-filename]').forEach((img) => {
+        bindAssetImage(img, img.getAttribute('data-filename'));
+      });
+    }
+
+    function preloadStoryChapterAssets() {
+      scheduleIdleTask(() => {
+        const uniqueFiles = new Set();
+        STORY_CHAPTERS.forEach((ch) => {
+          uniqueFiles.add(ch.leftImg);
+          uniqueFiles.add(ch.carouselImg);
+          uniqueFiles.add(ch.rightImg);
+        });
+        uniqueFiles.forEach((file) => {
+          const preloader = new Image();
+          preloader.decoding = 'async';
+          preloader.src = encodeURI('assets/' + file);
+        });
+      });
+    }
+
+    /**
+     * 3. RENDER CERITA LENGKAP (PER BAGIAN DENGAN TRANSISI KERTAS & SEMUA BAGIAN)
+     */
+    function selectChapter(index, direction = null) {
+      const inferredDir = direction || (index < currentChapterIndex ? 'prev' : 'next');
+      const isChangingChapter = index !== currentChapterIndex;
+      currentChapterIndex = index;
+      const ch = STORY_CHAPTERS[index];
+
+      if (isChangingChapter) {
+        triggerPaperTurnAnimation(inferredDir);
+        // Pastikan area pembaca cerita tetap pas di 1 layar (tidak terpotong di atas atau melompat ke bawah)
+        const readerEl = document.getElementById('interactiveChapterView');
+        if (readerEl) {
+          const rect = readerEl.getBoundingClientRect();
+          const headerOffset = 88;
+          if (rect.top < headerOffset - 4 || rect.bottom > window.innerHeight + 16) {
+            const targetTop = Math.max(0, window.scrollY + rect.top - headerOffset);
+            window.scrollTo({ top: targetTop, behavior: 'smooth' });
+          }
+        }
+      }
+
+      // Perbarui tampilan tab aktif
+      document.querySelectorAll('.story-tab').forEach((tab, idx) => {
+        const labelSpan = tab.querySelector('span:first-child');
+        const colSpanExtra = idx === 4 ? ' sm:col-span-2 lg:col-span-1' : '';
+        if (idx === index) {
+          tab.className = 'story-tab p-3.5 rounded-xl text-left bg-espresso text-white border-2 border-espresso transition-all duration-300 shadow flex flex-col justify-between' + colSpanExtra;
+          if (labelSpan) labelSpan.className = 'block text-[11px] font-bold uppercase tracking-wider text-ochre';
+        } else {
+          tab.className = 'story-tab p-3.5 rounded-xl text-left bg-white text-[#1E1614] border-2 border-alabaster-line hover:border-espresso transition-all duration-300 flex flex-col justify-between' + colSpanExtra;
+          if (labelSpan) labelSpan.className = 'block text-[11px] font-bold uppercase tracking-wider text-terracotta-dark';
+        }
+      });
+
+      // Animasi halus carousel atas & lembar cerita tengah
+      const box = document.getElementById('chapterCarouselBox');
+      if (box) {
+        box.classList.remove('animate-reveal');
+        void box.offsetWidth;
+        box.classList.add('animate-reveal');
+      }
+
+      const pageContent = document.getElementById('storyPageContent');
+      if (pageContent) {
+        pageContent.classList.remove('animate-reveal');
+        void pageContent.offsetWidth;
+        pageContent.classList.add('animate-reveal');
+      }
+
+      document.getElementById('carouselStageTag').textContent = `Bagian ${index + 1} dari 5 • ${ch.stagePlace}`;
+      document.getElementById('carouselStageTitle').textContent = ch.title;
+      document.getElementById('carouselStageSummary').textContent = ch.stageSummary;
+
+      document.getElementById('cardLeftNum').textContent = ch.num;
+      document.getElementById('cardLeftTitle').textContent = ch.title;
+
+      document.getElementById('cardCenterBadge').textContent = `Bagian ${ch.num}`;
+      document.getElementById('cardCenterHeading').textContent = ch.title;
+      document.getElementById('cardCenterCounter').textContent = `${index + 1} / 5`;
+
+      const bodyContainer = document.getElementById('cardCenterBody');
+      bodyContainer.innerHTML = ch.paragraphs.map((p) => `<p>${p}</p>`).join('');
+
+      document.getElementById('cardRightNote').textContent = ch.rightNote;
+
+      bindAssetImage(document.getElementById('carouselLocationImg'), ch.carouselImg);
+      bindAssetImage(document.getElementById('cardLeftImg'), ch.leftImg);
+      bindAssetImage(document.getElementById('cardRightImg'), ch.rightImg);
+    }
+
+    function stepChapter(delta) {
+      const nextIndex = (currentChapterIndex + delta + STORY_CHAPTERS.length) % STORY_CHAPTERS.length;
+      selectChapter(nextIndex, delta < 0 ? 'prev' : 'next');
+    }
+
+    function renderFullStoryList() {
+      const container = document.getElementById('fullStoryListView');
+      if (!container) return;
+
+      container.innerHTML = STORY_CHAPTERS.map((ch, idx) => `
+        <article class="bg-white border-2 border-alabaster-line rounded-xl p-6 sm:p-8 shadow-sm">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div class="lg:col-span-4">
+              <div class="aspect-[4/3] w-full overflow-hidden rounded-lg border border-alabaster-line bg-espresso">
+                <img
+                  src="${encodeURI('assets/' + ch.leftImg)}"
+                  onerror="this.onerror=null; this.src='${encodeURI('./' + ch.leftImg)}'"
+                  loading="lazy"
+                  decoding="async"
+                  alt="${ch.title}"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <span class="inline-block mt-3 px-3 py-1 bg-ochre text-[#1E1614] text-xs font-bold uppercase tracking-wider rounded">
+                Bagian 0${idx + 1} • ${ch.stagePlace}
+              </span>
+            </div>
+            <div class="lg:col-span-8 space-y-4">
+              <h3 class="font-display text-2xl sm:text-3xl font-bold text-[#1E1614]">
+                ${ch.title}
+              </h3>
+              <div class="space-y-4 text-base sm:text-[17px] text-[#1E1614] leading-[1.8]">
+                ${ch.paragraphs.map((p) => `<p>${p}</p>`).join('')}
+              </div>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function toggleReadAllMode() {
+      isReadAllMode = !isReadAllMode;
+      const interactiveView = document.getElementById('interactiveChapterView');
+      const fullListView = document.getElementById('fullStoryListView');
+      const btn = document.getElementById('readAllToggleBtn');
+
+      if (isReadAllMode) {
+        renderFullStoryList();
+        interactiveView.classList.add('hidden');
+        fullListView.classList.remove('hidden');
+        fullListView.classList.add('animate-reveal');
+        btn.textContent = 'Kembali ke Tampilan Per Bagian';
+      } else {
+        fullListView.classList.add('hidden');
+        interactiveView.classList.remove('hidden');
+        interactiveView.classList.add('animate-reveal');
+        btn.textContent = 'Tampilkan Semua 5 Bagian Sekaligus';
+      }
+    }
+
+    /**
+     * 4. INTERAKSI KARTU FLIP 3D (TOKOH & ARTEFAK)
+     */
+    let activeCollection = 'tokoh';
+    let allCardsFlipped = false;
+
+    function switchCollectionTab(tabName) {
+      activeCollection = tabName;
+      const gridTokoh = document.getElementById('gridTokoh');
+      const gridArtefak = document.getElementById('gridArtefak');
+      const btnTokoh = document.getElementById('tabTokohBtn');
+      const btnArtefak = document.getElementById('tabArtefakBtn');
+
+      if (tabName === 'tokoh') {
+        gridTokoh.classList.remove('hidden');
+        gridTokoh.classList.add('grid');
+        gridArtefak.classList.add('hidden');
+        gridArtefak.classList.remove('grid');
+        btnTokoh.className = 'px-5 py-3 rounded-lg text-sm font-bold bg-ochre text-[#1E1614] transition-colors';
+        btnArtefak.className = 'px-5 py-3 rounded-lg text-sm font-bold text-white hover:text-ochre transition-colors';
+      } else {
+        gridArtefak.classList.remove('hidden');
+        gridArtefak.classList.add('grid');
+        gridTokoh.classList.add('hidden');
+        gridTokoh.classList.remove('grid');
+        btnArtefak.className = 'px-5 py-3 rounded-lg text-sm font-bold bg-ochre text-[#1E1614] transition-colors';
+        btnTokoh.className = 'px-5 py-3 rounded-lg text-sm font-bold text-white hover:text-ochre transition-colors';
+      }
+    }
+
+    function flipCard(sceneEl) {
+      const wrap = sceneEl.querySelector('.flip-card-wrap');
+      if (wrap) wrap.classList.toggle('is-flipped');
+    }
+
+    function handleFlipKey(event, sceneEl) {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        flipCard(sceneEl);
+      }
+    }
+
+    function toggleFlipAllVisible() {
+      const targetId = activeCollection === 'tokoh' ? 'gridTokoh' : 'gridArtefak';
+      const cards = document.querySelectorAll(`#${targetId} .flip-card-wrap`);
+      allCardsFlipped = !allCardsFlipped;
+      cards.forEach((c) => c.classList.toggle('is-flipped', allCardsFlipped));
+      document.getElementById('flipAllBtnLabel').textContent = allCardsFlipped ? 'Tutup Semua Kartu ↺' : 'Balik Semua Kartu ↻';
+    }
+
+    /**
+     * 5. NAVIGASI HALUS ANTAR-SECTION
+     */
+    function jumpToSection(event, sectionId) {
+      if (event) event.preventDefault();
+      const target = document.getElementById(sectionId);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        updateActiveNav(sectionId);
+      }
+    }
+
+    function updateActiveNav(activeId) {
+      document.querySelectorAll('.nav-link').forEach((link) => {
+        const isCurrent = link.getAttribute('data-nav') === activeId;
+        link.classList.toggle('text-ochre', isCurrent);
+        link.classList.toggle('text-white', !isCurrent);
+      });
+    }
+
+    window.addEventListener('scroll', () => {
+      const sections = ['beranda', 'cerita-lengkap', 'tokoh-artefak', 'pesan-moral', 'sumber-cerita'];
+      const currentPos = window.scrollY + 220;
+      for (let i = sections.length - 1; i >= 0; i--) {
+        const el = document.getElementById(sections[i]);
+        if (el && el.offsetTop <= currentPos) {
+          updateActiveNav(sections[i]);
+          break;
+        }
+      }
+    });
+
+    function toggleMobileMenu() {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initAllAssets();
+      initGlobalAudioInteractions();
+      updateBgmButtonUI();
+      startBacksoundNow();
+      selectChapter(0);
+      preloadStoryChapterAssets();
+    });
+  </script>
+</body>
+</html>
